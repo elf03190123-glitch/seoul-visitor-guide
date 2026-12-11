@@ -95,18 +95,9 @@ h1{font-family:var(--display);font-size:calc(clamp(27px,4.4vw,42px)*var(--fs));l
 
 /* nav */
 .topbar{position:sticky;top:0;z-index:20;background:var(--bg);box-shadow:-8px 0 0 var(--bg),8px 0 0 var(--bg);margin:-16px 0 -16px;padding:calc(8px + env(safe-area-inset-top,0px)) 0 8px;min-width:0}
-/* level 2: sub-panel of "Things to do nearby", attached under the menu bar and indented */
-.topbar .ctl.sub{margin:6px 0 0 16px;padding:8px 12px 10px;gap:8px;align-items:stretch;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
-.subhead{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;min-width:0}
-.subk{font-size:calc(12.5px*var(--fs));font-weight:700;color:var(--accent);white-space:nowrap}
-.subk::before{content:"↳ ";font-weight:700}
-#viewSeg{gap:0;background:var(--chip);border-radius:999px;padding:2px}
-.topbar #viewSeg button{border:0;background:transparent;color:var(--muted);padding:4px 12px;font-size:calc(12.5px*var(--fs));font-weight:700}
-.topbar #viewSeg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.18)}
-.topbar #catSeg button{padding:4px 12px;font-size:calc(13px*var(--fs))}
-.ctl .hsw>.harr.l{background:linear-gradient(90deg,var(--surface) 55%,transparent)}
-.ctl .hsw>.harr.r{background:linear-gradient(270deg,var(--surface) 55%,transparent)}
-@media (max-width:600px){.topbar .ctl.sub{margin-left:10px;padding:7px 10px 9px}}
+/* level 2: one row of category chips for "Things to do nearby", directly under the menu bar (no header, no sort toggle) */
+.topbar .ctl.sub{padding:8px 2px 0;gap:0;align-items:stretch}
+.topbar #catSeg button{padding:5px 13px;font-size:calc(13.5px*var(--fs));box-shadow:0 1px 2px rgba(0,0,0,.06)}
 #todoCtl[hidden]{display:none}
 .topbar .ctl .seg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}
 .topbar .ctl .seg::-webkit-scrollbar{display:none}
@@ -170,7 +161,6 @@ button.btn{cursor:pointer;border:0}
 
 /* places + map */
 .ctl{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
-#viewSeg button{font-weight:600}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 .seg button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 13px;font-size:calc(13.5px*var(--fs));cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
@@ -310,7 +300,6 @@ footer p{margin:0}
     <a href="#heritage" data-t="nHer"></a>
   </nav>
   <div class="ctl sub" id="todoCtl" hidden>
-    <div class="subhead"><span class="subk" data-t="nTodo"></span><div class="seg" id="viewSeg" role="group"></div></div>
     <div class="seg" id="catSeg" role="group"></div>
   </div>
   </div>
@@ -618,7 +607,7 @@ const navL=(navigator.language||"").slice(0,2).toLowerCase();
 let lang=(qs.get("lang")||store.get("sgLang")||(["es","ja","ko","zh"].includes(navL)?navL:"en"));if(!T[lang])lang="en";
 let FS=+store.get("sgFs")||1;if(![1,1.15,1.3].includes(FS))FS=1;
 let hotel=AREAS.find(h=>h.id===qs.get("area"))||AREAS.find(h=>h.id===store.get("sgArea"))||AREAS.find(h=>h.id===DEFAULT_AREA)||AREAS[0];
-let cat="all", view="cat", mapSel=null;
+let cat="all", mapSel=null; /* every category list is nearest-first (City Tour Bus stops: route order) */
 const t=()=>T[lang];
 const DL=()=>lang==="ko"?"kr":lang; /* data objects keep Korean *names* in "ko"; Korean-language text is in "kr" */
 const isKo=()=>lang==="ko", nLang=()=>({ko:"ko",ja:"ja",zh:"zh"})[lang]||"en", hl=()=>lang==="zh"?"zh-CN":lang;
@@ -733,15 +722,12 @@ function card(i){const p=PLACES[i],d=km(p);
 function renderPlaces(){
   $("todoLead").textContent=t().todoLead(hName());
   $("catSeg").innerHTML=[["all",t().all],...CATS.map(k=>[k,t().cat[k]])].map(([k,n])=>`<button type="button" data-cat="${k}" aria-pressed="${k===cat}">${n}</button>`).join("");
-  $("viewSeg").innerHTML=[["cat",t().vCat],["near",t().vNear]].map(([k,n])=>`<button type="button" data-view="${k}" aria-pressed="${k===view}">${n}</button>`).join("");
   const ids=IDX.filter(i=>cat==="all"||PLACES[i].c===cat);
-  if(view==="near"){const s=ids.slice().sort((a,b)=>km(PLACES[a])-km(PLACES[b]));$("list").innerHTML=`<div class="grid">${s.map(card).join("")||`<p class="empty">${t().none}</p>`}</div>`;return}
   $("list").innerHTML=CATS.filter(k=>cat==="all"||cat===k).map(k=>{let g=ids.filter(i=>PLACES[i].c===k);
     g.sort(k==="T"?(a,b)=>PLACES[a].n-PLACES[b].n:(a,b)=>km(PLACES[a])-km(PLACES[b]));
     return `<div style="margin-bottom:28px"><h3 style="margin:0 0 4px;font-family:var(--display);font-size:calc(20px*var(--fs))">${t().cat[k]}</h3>${k==="T"?`<p class="note" style="margin-bottom:10px">${t().tourSpan}</p>`:`<div style="height:8px"></div>`}<div class="grid">${g.map(card).join("")||`<p class="empty">${t().none}</p>`}</div></div>`}).join("");
 }
 $("catSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.cat;renderPlaces()});
-$("viewSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;view=b.dataset.view;renderPlaces()});
 function pickCard(e){const c=e.target.closest("article[data-i]");if(!c||e.target.closest("a"))return;if(e.type==="keydown"){if(e.key!=="Enter"&&e.key!==" ")return;e.preventDefault()}
   const p=PLACES[+c.dataset.i];showMap({...p,label:plName(p)},matchMedia("(max-width:860px)").matches)}
 $("list").addEventListener("click",pickCard);$("list").addEventListener("keydown",pickCard);
@@ -785,7 +771,7 @@ const TOUR_MAP={tb:["Seoul City Tour Bus Gwanghwamun Ticket Booth","서울시티
 function renderTour(){
   $("tourCards").innerHTML=cards(t().tour.map(c=>c.op?{...c,btn:[c.btn,TOUR_URL[c.op][lang]],links:(g=>isKo()?[g[1],g[0]]:g)([[t().gmap,gmq(TOUR_MAP[c.op][0])],[t().nmap,"https://map.naver.com/p/search/"+enc(TOUR_MAP[c.op][1])+"?lang="+nLang()]])}:c));
   $("tourStops").textContent=t().tourStops}
-$("tourStops").addEventListener("click",()=>{cat="T";view="cat";renderPlaces();const a=document.querySelector('#tabs a[href="#todo"]');if(a)a.click()});
+$("tourStops").addEventListener("click",()=>{cat="T";renderPlaces();const a=document.querySelector('#tabs a[href="#todo"]');if(a)a.click()});
 /* ── Korean food & international restaurants ── */
 let fg="all", ic="all";
 const gmq=q=>"https://www.google.com/maps/search/?api=1&query="+enc(q)+"&hl="+hl();
@@ -872,14 +858,14 @@ function hscroll(el,label){const w=document.createElement("div");w.className="hs
   addEventListener("pointerup",()=>{if(!down)return;down=false;if(moved)setTimeout(()=>el.classList.remove("drag"),0)});
   el.addEventListener("click",e=>{if(moved){e.preventDefault();e.stopPropagation()}},true);
   setTimeout(upd,0);return upd}
-const navUpd=hscroll($("tabs"),"menu");hscroll($("catSeg"),"categories");hscroll($("viewSeg"),"sort");
+const navUpd=hscroll($("tabs"),"menu");hscroll($("catSeg"),"categories");
 /* keep the current section's tab visible in the menu row */
 let lastCur="";function revealTab(){const a=document.querySelector("#tabs a.on");if(!a)return;const n=$("tabs"),pad=40;
   const l=a.offsetLeft-n.offsetLeft,r=l+a.offsetWidth;if(l<n.scrollLeft+pad)n.scrollTo({left:Math.max(0,l-pad),behavior:"smooth"});else if(r>n.scrollLeft+n.clientWidth-pad)n.scrollTo({left:r-n.clientWidth+pad,behavior:"smooth"})}
 addEventListener("scroll",()=>{const a=document.querySelector("#tabs a.on");const c=a?a.getAttribute("href"):"";if(c!==lastCur){lastCur=c;revealTab()}},{passive:true});
 
 /* after changing a nearby filter, jump back to the top of the list */
-["catSeg","viewSeg"].forEach(id=>$(id).addEventListener("click",e=>{if(!e.target.closest("button"))return;
+["catSeg"].forEach(id=>$(id).addEventListener("click",e=>{if(!e.target.closest("button"))return;
   requestAnimationFrame(()=>{const y=$("todo").getBoundingClientRect().top+scrollY-$("topbar").offsetHeight-8;if(scrollY>y)scrollTo({top:y})})}));
 renderAll();syncTopbar();
 </script>

@@ -94,13 +94,13 @@ h1{font-family:var(--display);font-size:calc(clamp(27px,4.4vw,42px)*var(--fs));l
 .note{font-size:calc(13px*var(--fs));color:var(--muted);margin:0}
 
 /* nav */
-.topbar{position:sticky;top:0;z-index:20;background:var(--bg);margin:-16px 0 -16px;padding-top:env(safe-area-inset-top,0px);min-width:0}
-.topbar .ctl{padding:10px 0 8px;border-bottom:1px solid var(--line)}
+.topbar{position:sticky;top:0;z-index:20;background:var(--bg);margin:-16px 0 -16px;padding:calc(8px + env(safe-area-inset-top,0px)) 0 8px;min-width:0}
+.topbar .ctl{padding:2px 0 10px}
 #todoCtl[hidden]{display:none}
 .topbar .ctl .seg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}
 .topbar .ctl .seg::-webkit-scrollbar{display:none}
 .topbar .ctl .seg button{white-space:nowrap;flex:none}
-nav.tabs{background:var(--bg);border-bottom:1px solid var(--line);display:flex;overflow-x:auto;scrollbar-width:none}
+nav.tabs{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.08);padding:5px;gap:4px;display:flex;overflow-x:auto;scrollbar-width:none}
 nav.tabs::-webkit-scrollbar{display:none}
 .hsw{position:relative;min-width:0;max-width:100%}
 .hsw>.harr{position:absolute;top:0;bottom:1px;z-index:2;width:36px;border:0;padding:0;cursor:pointer;color:var(--accent);font-size:24px;line-height:1;display:flex;align-items:center}
@@ -111,9 +111,13 @@ nav.tabs::-webkit-scrollbar{display:none}
 .hscroll{cursor:grab;user-select:none;-webkit-user-select:none;overscroll-behavior-x:contain}
 .hscroll.drag{cursor:grabbing}
 .hscroll.drag a,.hscroll.drag button{pointer-events:none}
-nav.tabs a{white-space:nowrap;text-decoration:none;color:var(--muted);font-weight:600;font-size:calc(14px*var(--fs));padding:12px 12px 10px;border-bottom:3px solid transparent}
-nav.tabs a:hover{color:var(--ink)}
-nav.tabs a.on{color:var(--accent);border-bottom-color:var(--accent)}
+nav.tabs a{white-space:nowrap;text-decoration:none;color:var(--ink);font-weight:700;font-size:calc(15px*var(--fs));padding:9px 15px;border-radius:8px;flex:none}
+nav.tabs a:hover{background:var(--chip)}
+nav.tabs a.on{background:var(--ink);color:var(--bg)}
+.hsw:has(>nav.tabs)>.harr{top:1px;bottom:1px;width:40px}
+.hsw:has(>nav.tabs)>.harr.l{left:1px;border-radius:11px 0 0 11px;background:linear-gradient(90deg,var(--surface) 60%,transparent)}
+.hsw:has(>nav.tabs)>.harr.r{right:1px;border-radius:0 11px 11px 0;background:linear-gradient(270deg,var(--surface) 60%,transparent)}
+@media (max-width:600px){nav.tabs a{font-size:calc(14.5px*var(--fs));padding:8px 12px}}
 
 section{display:flex;flex-direction:column;gap:16px;min-width:0}
 h2{font-family:var(--display);font-size:calc(clamp(23px,3vw,28px)*var(--fs));margin:0;font-weight:700}
@@ -796,6 +800,13 @@ function syncTopbar(){const r=$("todo").getBoundingClientRect(),c=$("todoCtl"),t
 addEventListener("scroll",()=>{syncTopbar();let cur=secs[0];for(const s of secs){if($(s).getBoundingClientRect().top<120)cur=s}
   document.querySelectorAll("#tabs a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+cur))},{passive:true});
 addEventListener("resize",syncTopbar);
+/* menu tab click: the bar height depends on the section (filter rows show only on "Things to do nearby"),
+   so measure the final height at the target first, then scroll there smoothly */
+$("tabs").addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const el=$(a.getAttribute("href").slice(1));if(!el)return;e.preventDefault();
+  const y0=scrollY,yAt=()=>el.getBoundingClientRect().top+scrollY-$("topbar").offsetHeight-12;
+  scrollTo({top:yAt(),behavior:"instant"});syncTopbar();const y=yAt();scrollTo({top:y0,behavior:"instant"});syncTopbar();
+  scrollTo({top:y,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
+  try{history.replaceState(null,"",a.getAttribute("href"))}catch(x){}});
 /* ── horizontal scrolling for tab rows: arrows when overflowing, wheel, mouse drag ── */
 function hscroll(el,label){const w=document.createElement("div");w.className="hsw";el.parentNode.insertBefore(w,el);w.appendChild(el);el.classList.add("hscroll");
   const mk=(c,t)=>{const b=document.createElement("button");b.type="button";b.className="harr "+c;b.textContent=t;b.hidden=true;b.setAttribute("aria-label",(c==="l"?"Scroll left":"Scroll right")+" — "+label);w.appendChild(b);return b};

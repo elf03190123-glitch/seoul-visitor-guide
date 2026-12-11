@@ -150,6 +150,7 @@ h2{font-family:var(--display);font-size:calc(clamp(23px,3vw,28px)*var(--fs));mar
 .ic b{color:var(--ink)}
 .ic ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
 .btn{display:inline-flex;align-items:center;gap:4px;background:var(--accent);color:var(--accent-ink);border-radius:8px;padding:8px 14px;font-weight:600;font-size:calc(14px*var(--fs));text-decoration:none;margin-top:4px}
+button.btn{cursor:pointer;border:0}
 .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
 .emerg{display:flex;flex-wrap:wrap;gap:10px}
 .emerg div{background:var(--soft);border-radius:10px;padding:8px 12px;min-width:120px}
@@ -297,6 +298,7 @@ footer p{margin:0}
     <a href="#food" data-t="nFood"></a>
     <a href="#dep" data-t="nDep"></a>
     <a href="#todo" data-t="nTodo"></a>
+    <a href="#citytour" data-t="nTour"></a>
     <a href="#beyond" data-t="nBeyond"></a>
     <a href="#heritage" data-t="nHer"></a>
   </nav>
@@ -350,6 +352,14 @@ footer p{margin:0}
         <p class="note" data-t="mapNote"></p>
       </div>
     </div>
+  </section>
+
+  <section id="citytour">
+    <h2 data-t="nTour"></h2>
+    <p class="lead" data-t="tourLead"></p>
+    <div class="info" id="tourCards"></div>
+    <div><button type="button" class="btn ghost" id="tourStops"></button></div>
+    <p class="note" data-t="tourNote"></p>
   </section>
 
   <section id="beyond">
@@ -458,6 +468,13 @@ en:{
   walk:m=>m<60?`~${Math.max(1,m)} min walk`:`~${Math.floor(m/60)} h ${m%60} min walk`, far:"subway or taxi recommended",
   fromH:"from your area", none:"No places in this category.",
   mapNote:"Google Maps shows your area, the selected place and public-transport options. For step-by-step subway, bus and walking directions, open NAVER Map (English) — it is the most accurate in Korea.",
+  nTour:"City Tour Bus", tourLead:"Hop-on hop-off sightseeing buses are an easy way to see the palaces, Namsan and the Han River in a day. Two companies run them from different starting points — book on their official websites.", tourStops:"Show the Downtown course stops on the map",
+  tourNote:"Courses, times, closed days and fares are from the operators' official websites (December 2026) and change by season — please check the website before you go. Children from 48 months to 18 years pay the child fare; under 48 months ride free without a seat.",
+  tour:[
+    {op:"tb",k:"Starts at Gwanghwamun",h:"Seoul City Tour Bus (Tiger Bus)",list:["<b>Downtown·Palaces·Namsan (TOUR 01)</b> — hop on, hop off at 15 stops; about 90 min for the full loop. Every ~25 min, 09:20–16:50. Audio guide in 12 languages.","<b>Night Hangang·Namsan (TOUR 04)</b> — once a day at 19:00 (19:30 in May–Aug), about 90 min with a 25-min photo stop at N Seoul Tower.","Also a Panorama·Hangang course and seasonal tours — see the website.","<b>Fares (online):</b> day courses from ₩27,000 adult / ₩19,000 child; night course from ₩25,000 / ₩16,000.","<b>Tickets:</b> Gwanghwamun Ticket Booth, about 100 m from Gwanghwamun Station (Line 5) Exit 6. Book online until the day before; same-day tickets for the day course are sold at the booth.","<b>No service on Mondays</b> (if Monday is a public holiday, the next day instead)."],btn:"Book on the official website ↗"},
+    {op:"yb",k:"Starts at Dongdaemun (DDP)",h:"Yellow Balloon City Bus",list:["<b>Traditional Culture course (day)</b> — hop on, hop off at 16 stops from Dongdaemun Design Plaza; about 1 h 30 min. Every 40 min, 09:30–17:00.","<b>Night course</b> — once a day (18:30 in December), about 1 h without stops.","Also packages with the Namsan Cable Car and N Seoul Tower, and a Hangang·Jamsil course — see the website.","<b>Fares:</b> day course ₩27,000 adult / ₩20,000 child; night course ₩22,000 / ₩18,000.","<b>Tickets:</b> ticket office about 200 m from Dongdaemun History & Culture Park Station Exit 1, opposite Migliore. Free cancellation up to 3 days before.","<b>Closed days change by month</b> (December 2026: Tuesdays and Wednesdays) — check the calendar on the website."],btn:"Book on the official website ↗"},
+    {k:"Tips",h:"Before you ride",list:["Book online by the day before — online fares are discounted, and the night courses run only once a day.","Collect your boarding pass at the ticket booth with the name on your booking.","Open-top double-deckers are cold and windy in winter — dress warmly."]}
+  ],
   src1:"<b>Places:</b> selected from the most-viewed listings of the Korea Tourism Organization's official site VisitKorea (retrieved 22 Oct 2026). Names, descriptions, addresses and photos © Korea Tourism Organization; English text translated for this page. Distances are straight-line; walking times are estimates.",
   src2:"<b>Entry rules</b> (e-Arrival Card, K-ETA) can change — please check the official sites before you fly.",
   src3:"Prepared by EJ."
@@ -503,6 +520,13 @@ es:{
   walk:m=>m<60?`~${Math.max(1,m)} min a pie`:`~${Math.floor(m/60)} h ${m%60} min a pie`, far:"mejor en metro o taxi",
   fromH:"desde su zona", none:"No hay lugares en esta categoría.",
   mapNote:"Google Maps muestra su zona, el lugar elegido y las opciones de transporte público. Para indicaciones paso a paso en metro, autobús y a pie, abra NAVER Map (en inglés): es el más preciso en Corea.",
+  nTour:"Bus turístico", tourLead:"Los autobuses turísticos con paradas libres (hop-on hop-off) son una forma sencilla de ver los palacios, Namsan y el río Han en un día. Los operan dos empresas desde puntos de salida distintos: reserve en sus webs oficiales.", tourStops:"Ver en el mapa las paradas de la ruta Centro",
+  tourNote:"Rutas, horarios, días sin servicio y tarifas tomados de las webs oficiales de los operadores (diciembre de 2026); cambian según la temporada, así que consulte la web antes de ir. De 48 meses a 18 años se paga tarifa infantil; menores de 48 meses viajan gratis sin asiento.",
+  tour:[
+    {op:"tb",k:"Sale de Gwanghwamun",h:"Seoul City Tour Bus (Tiger Bus)",list:["<b>Centro·Palacios·Namsan (TOUR 01)</b>: sube y baja libremente en 15 paradas; unos 90 min la vuelta completa. Cada ~25 min, 09:20–16:50. Audioguía en 12 idiomas.","<b>Nocturna Hangang·Namsan (TOUR 04)</b>: una salida al día a las 19:00 (19:30 de mayo a agosto), unos 90 min con parada de 25 min para fotos en la N Seoul Tower.","También la ruta Panorama·Hangang y tours de temporada: vea la web.","<b>Tarifas (en línea):</b> rutas de día desde ₩27.000 adulto / ₩19.000 niño; nocturna desde ₩25.000 / ₩16.000.","<b>Billetes:</b> taquilla de Gwanghwamun, a unos 100 m de la salida 6 de la estación Gwanghwamun (línea 5). Reserva en línea hasta el día anterior; los billetes del mismo día para la ruta de día se venden en la taquilla.","<b>Sin servicio los lunes</b> (si el lunes es festivo, el día siguiente)."],btn:"Reservar en la web oficial ↗"},
+    {op:"yb",k:"Sale de Dongdaemun (DDP)",h:"Yellow Balloon City Bus",list:["<b>Ruta Cultura Tradicional (día)</b>: sube y baja libremente en 16 paradas desde el Dongdaemun Design Plaza; aprox. 1 h 30 min. Cada 40 min, 09:30–17:00.","<b>Ruta nocturna</b>: una salida al día (18:30 en diciembre), aprox. 1 h sin paradas.","También paquetes con el teleférico de Namsan y la N Seoul Tower, y una ruta Hangang·Jamsil: vea la web.","<b>Tarifas:</b> ruta de día ₩27.000 adulto / ₩20.000 niño; nocturna ₩22.000 / ₩18.000.","<b>Billetes:</b> taquilla a unos 200 m de la salida 1 de la estación Dongdaemun History & Culture Park, frente a Migliore. Cancelación gratuita hasta 3 días antes.","<b>Los días sin servicio cambian cada mes</b> (diciembre de 2026: martes y miércoles): consulte el calendario en la web."],btn:"Reservar en la web oficial ↗"},
+    {k:"Consejos",h:"Antes de subir",list:["Reserve en línea hasta el día anterior: las tarifas en línea tienen descuento y las rutas nocturnas salen solo una vez al día.","Recoja la tarjeta de embarque en la taquilla con el nombre de su reserva.","Los autobuses de dos pisos descubiertos son fríos y con viento en invierno: abríguese."]}
+  ],
   src1:"<b>Lugares:</b> seleccionados entre los más vistos de VisitKorea, la web oficial de la Organización de Turismo de Corea (consulta: 22 oct. 2026). Nombres, descripciones, direcciones y fotos © Korea Tourism Organization. Las distancias son en línea recta y los tiempos a pie, estimados.",
   src2:"<b>Las normas de entrada</b> (e-Arrival Card, K-ETA) pueden cambiar: consulte las webs oficiales antes de viajar.",
   src3:"Elaborado por EJ."
@@ -548,6 +572,13 @@ ko:{
   walk:m=>m<60?`걸어서 약 ${Math.max(1,m)}분`:`걸어서 약 ${Math.floor(m/60)}시간 ${m%60}분`, far:"지하철·택시 권장",
   fromH:"(고른 지역에서)", none:"이 카테고리에는 장소가 없습니다.",
   mapNote:"지도에 고른 지역과 선택한 장소, 대중교통 경로가 함께 나옵니다. 지하철·버스·도보 길찾기는 ‘네이버 지도 길찾기’를 누르세요 — 한국에서 가장 정확합니다.",
+  nTour:"시티투어버스", tourLead:"자유롭게 타고 내리는 관광버스로 하루에 고궁·남산·한강을 둘러볼 수 있습니다. 출발 장소가 다른 두 회사가 운행하니 공식 홈페이지에서 예약하세요.", tourStops:"도심 코스 정류장 지도에서 보기",
+  tourNote:"코스·시간·운휴일·요금은 각 운영사 공식 홈페이지(2026년 12월) 기준이며 계절에 따라 바뀝니다. 출발 전에 홈페이지를 확인하세요. 48개월 이상 18세 이하는 소인 요금, 48개월 미만은 좌석 없이 무료입니다.",
+  tour:[
+    {op:"tb",k:"광화문 출발",h:"서울시티투어버스(타이거버스)",list:["<b>도심·고궁·남산 코스(TOUR 01)</b> — 정류장 15곳 자유 승하차, 한 바퀴 약 90분. 09:20–16:50 약 25분 간격. 12개 언어 오디오 가이드.","<b>야간 한강·남산 코스(TOUR 04)</b> — 하루 1회 19:00(5–8월 19:30), N서울타워 사진 정차 25분 포함 약 90분.","그 밖에 파노라마·한강 코스와 시즌 투어 — 홈페이지 참고.","<b>요금(온라인):</b> 주간 코스 성인 27,000원·소인 19,000원부터, 야간 코스 25,000원·16,000원부터.","<b>매표소:</b> 광화문 매표소(광화문역 5호선 6번 출구에서 약 100m). 온라인 예약은 전날까지, 주간 코스 당일 표는 매표소에서 판매.","<b>매주 월요일 운휴</b>(월요일이 공휴일이면 다음 날 운휴)."],btn:"공식 홈페이지에서 예약 ↗"},
+    {op:"yb",k:"동대문(DDP) 출발",h:"노랑풍선 시티버스",list:["<b>전통문화 코스(주간)</b> — 동대문디자인플라자 출발, 정류장 16곳 자유 승하차, 약 1시간 30분. 09:30–17:00 40분 간격.","<b>야간 코스</b> — 하루 1회(12월 18:30), 약 1시간 무정차.","그 밖에 남산 케이블카·N서울타워 결합 상품, 한강·잠실 코스 — 홈페이지 참고.","<b>요금:</b> 주간 코스 성인 27,000원·소인 20,000원, 야간 코스 22,000원·18,000원.","<b>매표소:</b> 동대문역사문화공원역 1번 출구에서 약 200m, 밀리오레 맞은편. 탑승 3일 전까지 무료 취소.","<b>운휴일은 달마다 다릅니다</b>(2026년 12월: 화·수요일) — 홈페이지 달력을 확인하세요."],btn:"공식 홈페이지에서 예약 ↗"},
+    {k:"팁",h:"타기 전에",list:["전날까지 온라인으로 예약하세요 — 온라인 요금이 할인되고, 야간 코스는 하루 1회뿐입니다.","예약자 이름으로 매표소에서 탑승권을 받은 뒤 탑니다.","지붕 없는 2층 버스는 겨울에 춥고 바람이 셉니다 — 따뜻하게 입으세요."]}
+  ],
   src1:"<b>장소:</b> 한국관광공사 공식 사이트 VisitKorea에서 조회수가 많은 곳을 골랐습니다(2026년 10월 22일 조회). 이름·설명·주소·사진 © 한국관광공사. 거리는 직선거리이고 도보 시간은 추정치입니다.",
   src2:"<b>입국 규정</b>(전자입국신고서, K-ETA)은 바뀔 수 있으니 출발 전에 공식 사이트를 확인하세요.",
   src3:"EJ가 만들었습니다."
@@ -712,7 +743,7 @@ function renderAll(){
   document.querySelectorAll("#fsz button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.fs===FS));
   renderHotel();
   $("beforeCards").innerHTML=cards(t().before);$("aroundCards").innerHTML=cards(aroundFor());$("goodCards").innerHTML=cards(t().good);$("depCards").innerHTML=cards(t().dep);
-  renderPlaces();renderBeyond();renderFood();renderHeritage();
+  renderPlaces();renderTour();renderBeyond();renderFood();renderHeritage();
   if(!mapSel){const f=document.querySelector("#list article[data-i]");mapSel=f?{...PLACES[+f.dataset.i]}:hotelPlace()}
   showMap(mapSel.i!=null?{...mapSel,label:plName(mapSel)}:{...mapSel,label:mapSel.ko&&isKo()?mapSel.ko:mapSel.label},false);
 }
@@ -736,6 +767,14 @@ function renderBeyond(){
 function pickB(e){const c=e.target.closest("article[data-b]");if(!c||e.target.closest("a"))return;if(e.type==="keydown"){if(e.key!=="Enter"&&e.key!==" ")return;e.preventDefault()}
   bShow(BEYOND.find(x=>x.id===c.dataset.b),matchMedia("(max-width:860px)").matches)}
 $("beyondList").addEventListener("click",pickB);$("beyondList").addEventListener("keydown",pickB);
+/* ── City Tour Bus: booking sites per language (operators' own language versions; Spanish → English) ── */
+const TOUR_URL={tb:{en:"https://www.seoulcitybus.com/en",es:"https://www.seoulcitybus.com/en",ja:"https://www.seoulcitybus.com/ja",ko:"https://www.seoulcitybus.com/ko",zh:"https://www.seoulcitybus.com/zh"},
+  yb:{en:"https://www.seoulcitytourbus.co.kr/en/",es:"https://www.seoulcitytourbus.co.kr/en/",ja:"https://www.seoulcitytourbus.co.kr/jp/",ko:"https://www.seoulcitytourbus.co.kr/",zh:"https://www.seoulcitytourbus.co.kr/cn/"}};
+const TOUR_MAP={tb:["Seoul City Tour Bus Gwanghwamun Ticket Booth","서울시티투어버스 광화문 매표소"],yb:["Yellow Balloon City Bus ticket office Dongdaemun","노랑풍선 시티버스 매표소"]};
+function renderTour(){
+  $("tourCards").innerHTML=cards(t().tour.map(c=>c.op?{...c,btn:[c.btn,TOUR_URL[c.op][lang]],links:(g=>isKo()?[g[1],g[0]]:g)([[t().gmap,gmq(TOUR_MAP[c.op][0])],[t().nmap,"https://map.naver.com/p/search/"+enc(TOUR_MAP[c.op][1])+"?lang="+nLang()]])}:c));
+  $("tourStops").textContent=t().tourStops}
+$("tourStops").addEventListener("click",()=>{cat="T";view="cat";renderPlaces();const a=document.querySelector('#tabs a[href="#todo"]');if(a)a.click()});
 /* ── Korean food & international restaurants ── */
 let fg="all", ic="all";
 const gmq=q=>"https://www.google.com/maps/search/?api=1&query="+enc(q)+"&hl="+hl();
@@ -792,7 +831,7 @@ $("herSeg").addEventListener("click",e=>{const b=e.target.closest("button[data-h
 function pickH(e){const card=e.target.closest(".hp");if(!card||e.target.closest("a"))return;const li=e.target.closest("li[data-h]")||card.querySelector("li[data-h]");if(!li)return;if(e.type==="keydown"){if(e.key!=="Enter"&&e.key!==" ")return;e.preventDefault()}
   hShow(HERITAGE[+li.dataset.h],matchMedia("(max-width:860px)").matches)}
 $("herList").addEventListener("click",pickH);$("herList").addEventListener("keydown",pickH);
-const secs=["before","around","good","food","dep","todo","beyond","heritage"];
+const secs=["before","around","good","food","dep","todo","citytour","beyond","heritage"];
 /* sticky top bar: the nearby sort/category rows sit above the menu tabs while "Things to do nearby" is on screen */
 function syncTopbar(){const r=$("todo").getBoundingClientRect(),c=$("todoCtl"),tb=$("topbar");
   const show=r.top<innerHeight*0.5&&r.bottom>tb.offsetHeight+160;if(c.hidden===show)c.hidden=!show;

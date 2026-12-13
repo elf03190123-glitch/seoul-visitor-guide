@@ -146,7 +146,6 @@ h2{font-family:var(--display);font-size:calc(clamp(23px,3vw,28px)*var(--fs));mar
 .ic.req{border-left:4px solid var(--accent)}
 .ic .k{font-size:calc(11.5px*var(--fs));font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .ic.req .k{color:var(--accent)}
-#depCards{max-width:820px}
 .ic h3{margin:0;font-size:calc(17px*var(--fs))}
 .ic p,.ic li{margin:0;font-size:calc(14.5px*var(--fs));color:var(--muted)}
 .ic b{color:var(--ink)}
@@ -293,7 +292,6 @@ footer p{margin:0}
     <a href="#around" data-t="nAround"></a>
     <a href="#good" data-t="nGood"></a>
     <a href="#food" data-t="nFood"></a>
-    <a href="#dep" data-t="nDep"></a>
     <a href="#todo" data-t="nTodo"></a>
     <a href="#citytour" data-t="nTour"></a>
     <a href="#beyond" data-t="nBeyond"></a>
@@ -334,11 +332,6 @@ footer p{margin:0}
     <div class="seg" id="intlSeg" role="group"></div>
     <div class="rgrid" id="intlList"></div>
     <p class="note" data-t="intlNote"></p>
-  </section>
-
-  <section id="dep">
-    <h2 data-t="nDep"></h2>
-    <div class="info" id="depCards"></div>
   </section>
 
   <section id="todo">
@@ -739,7 +732,7 @@ function renderAll(){
   document.querySelectorAll("#langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
   document.querySelectorAll("#fsz button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.fs===FS));
   renderHotel();
-  $("beforeCards").innerHTML=cards(t().before);$("aroundCards").innerHTML=cards(aroundFor());$("goodCards").innerHTML=cards(t().good);$("depCards").innerHTML=cards(t().dep);
+  $("beforeCards").innerHTML=cards(t().before);$("aroundCards").innerHTML=cards(aroundFor().concat(t().dep));$("goodCards").innerHTML=cards(t().good);
   renderPlaces();renderTour();renderBeyond();renderFood();renderHeritage();
   if(!mapSel){const f=document.querySelector("#list article[data-i]");mapSel=f?{...PLACES[+f.dataset.i]}:hotelPlace()}
   showMap(mapSel.i!=null?{...mapSel,label:plName(mapSel)}:{...mapSel,label:mapSel.ko&&isKo()?mapSel.ko:mapSel.label},false);
@@ -828,7 +821,7 @@ $("herSeg").addEventListener("click",e=>{const b=e.target.closest("button[data-h
 function pickH(e){const card=e.target.closest(".hp");if(!card||e.target.closest("a"))return;const li=e.target.closest("li[data-h]")||card.querySelector("li[data-h]");if(!li)return;if(e.type==="keydown"){if(e.key!=="Enter"&&e.key!==" ")return;e.preventDefault()}
   hShow(HERITAGE[+li.dataset.h],matchMedia("(max-width:860px)").matches)}
 $("herList").addEventListener("click",pickH);$("herList").addEventListener("keydown",pickH);
-const secs=["before","around","good","food","dep","todo","citytour","beyond","heritage"];
+const secs=["before","around","good","food","todo","citytour","beyond","heritage"];
 /* sticky top bar: the nearby sort/category rows sit above the menu tabs while "Things to do nearby" is on screen */
 function syncTopbar(){const r=$("todo").getBoundingClientRect(),c=$("todoCtl"),tb=$("topbar");
   const show=r.top<innerHeight*0.5&&r.bottom>tb.offsetHeight+160;if(c.hidden===show)c.hidden=!show;

@@ -17,7 +17,7 @@
   --fs:1;
   --bg:#f7f4ef; --surface:#ffffff; --ink:#1f1b18; --muted:#62584f; --line:#e3dbd0; --chip:#efe8de;
   --accent:#a8231c; --accent-ink:#ffffff; --gold:#b07a00; --soft:#fbefe6;
-  --ln1:#0052a4; --ln2:#00a84d; --ln3:#ef7c1c; --ln4:#00a5de; --ln5:#996cac; --ln6:#cd7c2f; --lnA:#0090d2; --lnS:#d4003b;
+  --ln1:#0052a4; --ln2:#00a84d; --ln3:#ef7c1c; --ln4:#00a5de; --ln5:#996cac; --ln6:#cd7c2f; --lnA:#0090d2; --lnS:#d4003b; --ln7:#747f00; --ln8:#e6186c; --ln9:#bdb092;
   --c12:#a8231c; --c14:#2f5ea8; --c39:#b8560f; --c38:#8a3b78; --c28:#2f7d3e; --cT:#7a5a2b;
   --display:"Fraunces","Noto Sans KR",Georgia,serif;
   --body:"Inter","Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -86,7 +86,40 @@ h1{font-family:var(--display);font-size:calc(clamp(27px,4.4vw,42px)*var(--fs));l
 .hx-rows ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;font-size:calc(14px*var(--fs))}
 .hx-rows .hx-mut{color:var(--muted);font:inherit;font-size:calc(13.5px*var(--fs))}
 .ln{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 4px;box-sizing:border-box;border-radius:9px;font-size:calc(11px*var(--fs));font-weight:700;line-height:1;color:#fff;background:var(--muted);vertical-align:1px;margin-right:2px;font-variant-numeric:tabular-nums}
-.ln.lA{background:var(--lnA)}.ln.lS{background:var(--lnS)}.ln.l1{background:var(--ln1)}.ln.l2{background:var(--ln2)}.ln.l3{background:var(--ln3)}.ln.l4{background:var(--ln4)}.ln.l5{background:var(--ln5)}.ln.l6{background:var(--ln6)}
+.ln.lA{background:var(--lnA)}.ln.lS{background:var(--lnS)}.ln.l1{background:var(--ln1)}.ln.l2{background:var(--ln2)}.ln.l3{background:var(--ln3)}.ln.l4{background:var(--ln4)}.ln.l5{background:var(--ln5)}.ln.l6{background:var(--ln6)}.ln.l7{background:var(--ln7)}.ln.l8{background:var(--ln8)}.ln.l9{background:var(--ln9)}.ln.lK{background:#77c4a3}.ln.lB{background:#e0a800}.ln.lG{background:#0c8e72}.ln.lKK{background:#0054a6}.ln.lSH{background:#6fa81f}.ln.lUI{background:#8da30f}.ln.lSL{background:#6789ca}.ln.lI1{background:#5f8fc4}.ln.lI2{background:#e57f00}.ln.lE{background:#4f9e2a}.ln.lUL{background:#e09400}.ln.lGG{background:#a17e00}.ln.lGA{background:#9a6292}
+/* base location: one-line bar, opens to index tabs (hotel/address | area) */
+.hotelbox{padding:10px 14px;gap:0}
+.lx-bar{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;min-height:32px}
+.lx-cur{font-weight:700;font-size:calc(15.5px*var(--fs));min-width:0;overflow-wrap:anywhere}
+.lx-st{color:var(--muted);font-size:calc(12.5px*var(--fs))}
+.lx-tg{margin-left:auto;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:4px 13px;font-weight:600;font-size:calc(13px*var(--fs));cursor:pointer;white-space:nowrap}
+.lx-tg:hover{border-color:var(--accent)}
+.lx-tabs{display:flex;gap:2px;margin-top:10px;border-bottom:1.5px solid var(--line)}
+.lx-tabs button{border:1.5px solid transparent;border-bottom:0;background:transparent;color:var(--muted);font-weight:700;font-size:calc(13.5px*var(--fs));padding:6px 14px;border-radius:8px 8px 0 0;margin-bottom:-1.5px;cursor:pointer;white-space:nowrap}
+.lx-tabs button[aria-selected="true"]{color:var(--ink);background:var(--surface);border-color:var(--line);border-bottom:1.5px solid var(--surface)}
+.lx-tabs .ls,.lx-btn .ls{display:none}
+.lx-pane{padding-top:10px}
+.lx-srch{display:flex;gap:6px;margin:0}
+.lx-srch input{flex:1;min-width:0;border:1.5px solid var(--accent);border-radius:8px;padding:7px 10px;background:var(--surface);color:var(--ink);font:inherit;font-size:calc(14px*var(--fs))}
+.lx-btn{border:0;border-radius:8px;padding:7px 12px;font-weight:700;font-size:calc(13px*var(--fs));background:var(--ink);color:var(--bg);white-space:nowrap;cursor:pointer}
+.lx-btn.g{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.lx-btn:disabled{opacity:.6;cursor:progress}
+.lx-pills{display:flex;gap:6px;flex-wrap:wrap}
+#lxRow{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:8px 0 2px}
+#lxRow::-webkit-scrollbar{display:none}
+#hotelbox .hsw>.harr.l{background:linear-gradient(90deg,var(--surface) 55%,transparent)}
+#hotelbox .hsw>.harr.r{background:linear-gradient(270deg,var(--surface) 55%,transparent)}
+.lx-pill{flex:none;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:4px 12px;font-size:calc(13px*var(--fs));font-weight:600;white-space:nowrap;cursor:pointer}
+.lx-pill:hover{border-color:var(--accent)}
+.lx-pill small{font-weight:400;font-size:calc(12px*var(--fs));color:var(--muted);margin-left:5px}
+.lx-pill[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lx-pill[aria-pressed="true"] small{color:inherit;opacity:.8}
+.lx-msg{font-size:calc(13px*var(--fs));color:var(--muted);margin:8px 0 0}
+.lx-sum{font-size:calc(12.5px*var(--fs));margin-top:10px;padding-top:8px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.lx-sum>*+*::before{content:"·";color:var(--muted);margin-right:8px}
+.lx-sum a,.lx-sum button{color:var(--accent);font-weight:600;text-decoration:none;background:none;border:0;padding:0;cursor:pointer;font:inherit;font-weight:600}
+@media (max-width:600px){.lx-st{display:none}}
+@media (max-width:520px){.lx-tabs .lf,.lx-btn .lf{display:none}.lx-tabs .ls{display:inline}.lx-sum .s2{display:none}.lx-srch input{font-size:16px}}
 .flash{animation:hxFlash 1.4s ease-out}
 @keyframes hxFlash{0%{box-shadow:0 0 0 3px var(--accent)}100%{box-shadow:0 0 0 0 transparent}}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:60;background:var(--ink);color:var(--bg);padding:9px 18px;border-radius:999px;font-weight:600;font-size:calc(14px*var(--fs));box-shadow:0 6px 22px rgba(0,0,0,.28);max-width:calc(100% - 32px);box-sizing:border-box;text-align:center}
@@ -277,10 +310,30 @@ footer p{margin:0}
       </div>
     </div>
     <div class="hotelbox" id="hotelbox">
-      <div class="hx-head"><div class="k" id="hxK" data-t="pickK"></div><p class="note" id="hxNote" data-t="hotelNote"></p></div>
-      <div class="hx-grid">
-        <div class="hx-list" id="hList" role="radiogroup" aria-labelledby="hxK"></div>
-        <div class="hx-sum" id="hSum" aria-live="polite"></div>
+      <div class="lx-bar">
+        <span class="k" id="lxK" data-t="locK"></span>
+        <span class="lx-cur" id="lxCur" aria-live="polite"></span>
+        <span class="lx-st" id="lxSt"></span>
+        <button type="button" class="lx-tg" id="lxTg" aria-expanded="false" aria-controls="lxBody"></button>
+      </div>
+      <div id="lxBody" hidden>
+        <div class="lx-tabs" role="tablist" aria-labelledby="lxK">
+          <button type="button" role="tab" id="lxTabh" data-lt="h" aria-controls="lxPaneh"><span class="lf" data-t="tabH"></span><span class="ls" data-t="tabHs"></span></button>
+          <button type="button" role="tab" id="lxTaba" data-lt="a" aria-controls="lxPanea"><span class="lf" data-t="tabA"></span><span class="ls" data-t="tabAs"></span></button>
+        </div>
+        <div class="lx-pane" id="lxPaneh" role="tabpanel" aria-labelledby="lxTabh">
+          <form class="lx-srch" id="lxForm" role="search">
+            <input type="search" id="lxQ" autocomplete="off" enterkeyhint="search" maxlength="120">
+            <button type="submit" class="lx-btn" id="lxFind" data-t="find"></button>
+            <button type="button" class="lx-btn g" id="lxGeo"><span aria-hidden="true">📍</span><span class="lf" data-t="myLoc"></span></button>
+          </form>
+          <div id="lxRes"><div class="lx-pills" id="lxRow"></div></div>
+          <p class="lx-msg" id="lxMsg" role="status" hidden></p>
+        </div>
+        <div class="lx-pane" id="lxPanea" role="tabpanel" aria-labelledby="lxTaba" hidden>
+          <div class="lx-pills" id="lxAreas"></div>
+          <div class="lx-sum" id="lxSum"></div>
+        </div>
       </div>
     </div>
     <div class="toast" id="toast" role="status" hidden></div>
@@ -386,11 +439,13 @@ footer p{margin:0}
   <footer>
     <p data-t="src1"></p>
     <p data-t="src2"></p>
+    <p data-t="src4"></p>
     <p data-t="src3"></p>
   </footer>
 </div>
 
 <script src="places.js"></script>
+<script src="stations.js"></script>
 <script src="i18n.js"></script>
 <script>
 /* ── Areas: where the visitor is staying. Distances, nearest stations, airport routes and maps follow the chosen area. Link with ?area=<id> ── */
@@ -406,7 +461,21 @@ const DEFAULT_AREA="md";
 /* subway stations in central Seoul (approx. entrance positions, OSM) */
 const STATIONS = [{"en":"City Hall","kr":"시청역","l":["1","2"],"lat":37.5657,"lng":126.9769},{"en":"Gwanghwamun","kr":"광화문역","l":["5"],"lat":37.5714,"lng":126.9765},{"en":"Jonggak","kr":"종각역","l":["1"],"lat":37.5702,"lng":126.9831},{"en":"Seoul","kr":"서울역","l":["1","4"],"lat":37.5556,"lng":126.9723},{"en":"Dongdaemun","kr":"동대문역","l":["1","4"],"lat":37.5713,"lng":127.0103},{"en":"Dongdaemun History & Culture Park","kr":"동대문역사문화공원역","l":["2","4","5"],"lat":37.5653,"lng":127.0078},{"en":"Euljiro 4-ga","kr":"을지로4가역","l":["2","5"],"lat":37.5666,"lng":126.9978},{"en":"Euljiro 3-ga","kr":"을지로3가역","l":["2","3"],"lat":37.5663,"lng":126.9917},{"en":"Euljiro 1-ga","kr":"을지로입구역","l":["2"],"lat":37.566,"lng":126.9826},{"en":"Myeongdong","kr":"명동역","l":["4"],"lat":37.5609,"lng":126.9862},{"en":"Chungmuro","kr":"충무로역","l":["3","4"],"lat":37.5612,"lng":126.9943},{"en":"Jongno 5-ga","kr":"종로5가역","l":["1"],"lat":37.571,"lng":127.002},{"en":"Hoehyeon","kr":"회현역","l":["4"],"lat":37.5585,"lng":126.9785},{"en":"Sindang","kr":"신당역","l":["2","6"],"lat":37.5655,"lng":127.0175},{"en":"Dongguk University","kr":"동대입구역","l":["3"],"lat":37.559,"lng":127.0057},{"en":"Hongik Univ.","kr":"홍대입구역","l":["2","A"],"lat":37.5571,"lng":126.9245},{"en":"Gangnam","kr":"강남역","l":["2","S"],"lat":37.4980,"lng":127.0276}];
 /* lines that are not numbered: badge text and name per language */
-const LNAME={A:{b:"AREX",en:"AREX",es:"AREX",ko:"공항철도",ja:"空港鉄道",zh:"机场铁路"},S:{b:"Shinbundang",bko:"신분당",en:"Shinbundang Line",es:"línea Shinbundang",ko:"신분당선",ja:"新盆唐線",zh:"新盆唐线"}};
+const LNAME={A:{b:"AREX",en:"AREX",es:"AREX",ko:"공항철도",ja:"空港鉄道",zh:"机场铁路"},S:{b:"Shinbundang",bko:"신분당",en:"Shinbundang Line",es:"línea Shinbundang",ko:"신분당선",ja:"新盆唐線",zh:"新盆唐线"},
+  /* lines that only appear for a hotel/address (stations.js) */
+  K:{b:"Gyeongui·Jungang",bko:"경의중앙",en:"Gyeongui–Jungang Line",es:"línea Gyeongui–Jungang",ko:"경의·중앙선",ja:"京義・中央線",zh:"京义中央线"},
+  B:{b:"Suin·Bundang",bko:"수인분당",en:"Suin–Bundang Line",es:"línea Suin–Bundang",ko:"수인·분당선",ja:"水仁・盆唐線",zh:"水仁盆唐线"},
+  G:{b:"Gyeongchun",bko:"경춘",en:"Gyeongchun Line",es:"línea Gyeongchun",ko:"경춘선",ja:"京春線",zh:"京春线"},
+  KK:{b:"Gyeonggang",bko:"경강",en:"Gyeonggang Line",es:"línea Gyeonggang",ko:"경강선",ja:"京江線",zh:"京江线"},
+  SH:{b:"Seohae",bko:"서해",en:"Seohae Line",es:"línea Seohae",ko:"서해선",ja:"西海線",zh:"西海线"},
+  UI:{b:"Ui-Sinseol",bko:"우이신설",en:"Ui LRT",es:"línea Ui-Sinseol",ko:"우이신설선",ja:"牛耳新設線",zh:"牛耳新设线"},
+  SL:{b:"Sillim",bko:"신림",en:"Sillim Line",es:"línea Sillim",ko:"신림선",ja:"新林線",zh:"新林线"},
+  I1:{b:"Incheon 1",bko:"인천1",en:"Incheon Line 1",es:"línea 1 de Incheon",ko:"인천 1호선",ja:"仁川1号線",zh:"仁川1号线"},
+  I2:{b:"Incheon 2",bko:"인천2",en:"Incheon Line 2",es:"línea 2 de Incheon",ko:"인천 2호선",ja:"仁川2号線",zh:"仁川2号线"},
+  E:{b:"Everline",bko:"에버라인",en:"Everline",es:"Everline",ko:"에버라인",ja:"龍仁エバーライン",zh:"龙仁轻轨"},
+  UL:{b:"U Line",bko:"의정부",en:"U Line",es:"U Line",ko:"의정부경전철",ja:"議政府軽電鉄",zh:"议政府轻轨"},
+  GG:{b:"Gimpo Goldline",bko:"김포골드",en:"Gimpo Goldline",es:"Gimpo Goldline",ko:"김포골드라인",ja:"金浦ゴールドライン",zh:"金浦黄金线"},
+  GA:{b:"GTX-A",en:"GTX-A",es:"GTX-A",ko:"GTX-A",ja:"GTX-A",zh:"GTX-A"}};
 function lnTxt(l){const d=l.filter(n=>/^\d+$/.test(n)),o=l.filter(n=>!/^\d+$/.test(n)).map(n=>LNAME[n][lang]);let p="";
   if(d.length){if(lang==="en")p=d.length>1?"Lines "+d.slice(0,-1).join(", ")+" & "+d[d.length-1]:"Line "+d[0];
     else if(lang==="es")p=d.length>1?"líneas "+d.slice(0,-1).join(", ")+" y "+d[d.length-1]:"línea "+d[0];
@@ -442,7 +511,7 @@ en:{
   zoneD:{md:"Shopping streets and street food, a short walk from Namsan and N Seoul Tower.",ddp:"Dongdaemun Design Plaza, late-night fashion malls and Gwangjang Market nearby.",ch:"Palaces, Gwanghwamun Square, Cheonggyecheon Stream and Deoksugung — the historic centre.",sst:"Seoul's main rail hub: AREX to both airports and KTX trains across Korea.",hd:"University district of indie music, street performers, cafés and nightlife; AREX runs direct to both airports.",gn:"Modern business and shopping district with an underground shopping street and lively nightlife; COEX and Starfield Library are a few stops away on Line 2."},
   selected:"Selected", sumSt:"Nearest subway", sumApt:"From the airport", updated:h=>`Page updated for ${h}`, stL:x=>`${x.en} Station`,
   hotelNote:"Pick the area you are staying in. Distances, Getting around, food spots and maps on this page then follow that area. Your choice is remembered on this device.",
-  nBefore:"Before you fly", nAround:"Getting around", nGood:"Good to know", nDep:"Departure", nTodo:"Things to do nearby", nHer:"World Heritage", herLead:(p,n)=>`Korea\u2019s ${p} UNESCO World Heritage properties — ${n} locations you can visit, with the distance from Seoul. Tap a location to see the route from Seoul on the map.`, herNote:"Travel times are approximate (from Seoul Station; Jeju from Gimpo Airport). Times on the Google map are live estimates and can include long waits outside daytime hours — check NAVER Map (English) for timetables. Locations compiled by EJ on NAVER Map. Some properties have more components than listed here (e.g. 40 Joseon royal tombs, 9 seowon academies).", herMapHint:"South Korea — tap a location to see the route from Seoul", herCnt:n=>n===1?"1 place to visit":`${n} places to visit`, natural:"Natural", cultural:"Cultural", hRoute:"Route from Seoul (NAVER Map) ↗", nPl:"NAVER Map place ↗", hvYear:"By year listed", hvRegion:"By region", nFood:"Korean food", foodLead:"28 dishes to try while you are in Korea, with their names in Korean so you can point at them, plus food spots near where you stay and international restaurants in Seoul.", spotsH:"Food spots near where you stay", dishesH:"28 Korean dishes to try", intlH:"Craving something else? International restaurants in Seoul", intlLead:"A short list of well-regarded restaurants for Chinese, Japanese, Thai, Vietnamese, Italian, Indian and Spanish food. Book ahead for the higher-end places.", intlNote:"Restaurant information was checked in November 2026 (MICHELIN Guide Seoul and other public sources). Opening hours and reservations change — please check before you go.", photo:"Photo", foodPhNote:"Dish photos: Wikimedia Commons, under the free licences shown on each photo (tap the credit for the original). Dishes look different from restaurant to restaurant.", spicy:"Spicy", veg:"Vegetarian", vegOpt:"Vegetarian option", nBeyond:"Beyond Seoul", beyondLead:"Have extra days in Korea? These are some of the destinations travel guides recommend most often — history, UNESCO sites, food and nature, all reachable from Seoul by train or a short flight. Tap a destination to see the distance and the KTX, bus or flight route from Seoul.", bmapNote:"Times on the Google map are Google’s public-transport estimates. NAVER Map (English) also shows KTX trains, express buses and flights; KTX tickets: letskorail.com.", beyondNote:"Selection based on destinations frequently recommended in travel guides to Korea. Travel times are approximate; check timetables (Korail: letskorail.com) before you go.",
+  nBefore:"Before you fly", nAround:"Getting around", nGood:"Good to know", nDep:"Departure", nTodo:"Things to do nearby", nHer:"World Heritage", herLead:(p,n)=>`Korea\u2019s ${p} UNESCO World Heritage properties — ${n} locations you can visit, with the distance from your base. Tap a location to see the route from your base on the map.`, herNote:"Travel times are approximate (from Seoul Station; Jeju from Gimpo Airport). Times on the Google map are live estimates and can include long waits outside daytime hours — check NAVER Map (English) for timetables. Locations compiled by EJ on NAVER Map. Some properties have more components than listed here (e.g. 40 Joseon royal tombs, 9 seowon academies).", herMapHint:"South Korea — tap a location to see the route from your base", herCnt:n=>n===1?"1 place to visit":`${n} places to visit`, natural:"Natural", cultural:"Cultural", hRoute:"Route from Seoul (NAVER Map) ↗", nPl:"NAVER Map place ↗", hvYear:"By year listed", hvRegion:"By region", nFood:"Korean food", foodLead:"28 dishes to try while you are in Korea, with their names in Korean so you can point at them, plus food spots near where you stay and international restaurants in Seoul.", spotsH:"Food spots near where you stay", dishesH:"28 Korean dishes to try", intlH:"Craving something else? International restaurants in Seoul", intlLead:"A short list of well-regarded restaurants for Chinese, Japanese, Thai, Vietnamese, Italian, Indian and Spanish food. Book ahead for the higher-end places.", intlNote:"Restaurant information was checked in November 2026 (MICHELIN Guide Seoul and other public sources). Opening hours and reservations change — please check before you go.", photo:"Photo", foodPhNote:"Dish photos: Wikimedia Commons, under the free licences shown on each photo (tap the credit for the original). Dishes look different from restaurant to restaurant.", spicy:"Spicy", veg:"Vegetarian", vegOpt:"Vegetarian option", nBeyond:"Beyond Seoul", beyondLead:"Have extra days in Korea? These are some of the destinations travel guides recommend most often — history, UNESCO sites, food and nature, all reachable from Seoul by train or a short flight. Tap a destination to see the distance and the KTX, bus or flight route from your base.", bmapNote:"Times on the Google map are Google’s public-transport estimates. NAVER Map (English) also shows KTX trains, express buses and flights; KTX tickets: letskorail.com.", beyondNote:"Selection based on destinations frequently recommended in travel guides to Korea. Travel times are approximate; check timetables (Korail: letskorail.com) before you go.",
   gmap:"Google Maps ↗", dir:"Directions ↗", nmap:"NAVER Map ↗", onMap:"Show on map", info:"Details ↗", gRoute:"Google Maps route ↗", nRoute:"NAVER Map (English) ↗", fromSeoul:k=>`≈ ${k} km from Seoul (straight line)`, kor:"South Korea — tap a destination to see the route from Seoul",
   before:[
     {req:true,k:"Required",h:"Korea e-Arrival Card",p:"All foreign visitors must submit Korea's e-Arrival Card online <b>within 3 days before arrival</b>. It is free. Have your passport and flight number ready, and the address of where you are staying.",btn:["Fill out the e-Arrival Card ↗","https://www.e-arrivalcard.go.kr/"],note:"Use only the official government site (e-arrivalcard.go.kr). Sites that charge a fee are not official."},
@@ -467,7 +536,7 @@ en:{
   dep:[{k:"Departure · Incheon (ICN)",h:"ICN Smart Pass — faster departure",p:"Flying home from <b>Incheon Airport</b>? Register once in the free <b>ICN SmartPass</b> app and go from the departure entrance to your boarding gate with <b>face recognition</b> instead of showing your passport and boarding pass at each step.",list:["<b>1.</b> Scan your passport (avoid glare) — an e-passport is needed","<b>2.</b> Register your face in the app","<b>3.</b> Add your boarding pass: mobile QR code or paper barcode (skipped if it is added automatically)","No app? Register at a self check-in kiosk at the airport.","Still carry your passport and boarding pass — not in checked baggage. Ages 7+; under-14s need a guardian's consent. Face data is kept for 5 years."],links:[["App Store ↗","https://apps.apple.com/kr/app/icn-smartpass-%EC%9D%B8%EC%B2%9C%EA%B3%B5%ED%95%AD-%EC%8A%A4%EB%A7%88%ED%8A%B8%ED%8C%A8%EC%8A%A4/id6443837919"],["Google Play ↗","https://play.google.com/store/apps/details?id=kr.airport.android.smartpass"],["How it works (Incheon Airport) ↗","https://sps-mapi.airport.kr:8420/resources/html/info_smartpass.html"]]}],
   cat:{"12":"Attractions","14":"Culture","39":"Food & cafés","38":"Shopping","28":"Walks & leisure","T":"City Tour Bus stops"},
   all:"All", vCat:"By category", vNear:"Nearest first",
-  todoLead:h=>`Popular places in central Seoul (Jung-gu and Jongno-gu), sorted by distance from ${h}. Tap a place to see it on the map together with your area and the public-transport route.`,
+  todoLead:h=>`Popular places in central Seoul (Jung-gu and Jongno-gu), sorted by distance from ${h}. Tap a place to see it on the map together with your base and the public-transport route.`,
   tourSpan:"Seoul City Tour Bus — Downtown, Palaces & Namsan course · hop on, hop off · 15 stops in route order · check fares and timetable on board · no service on Mondays",
   walk:m=>m<60?`~${Math.max(1,m)} min walk`:`~${Math.floor(m/60)} h ${m%60} min walk`, far:"subway or taxi recommended",
   fromH:"from your area", none:"No places in this category.",
@@ -481,7 +550,9 @@ en:{
   ],
   src1:"<b>Places:</b> selected from the most-viewed listings of the Korea Tourism Organization's official site VisitKorea (retrieved 22 Oct 2026). Names, descriptions, addresses and photos © Korea Tourism Organization; English text translated for this page. Distances are straight-line; walking times are estimates.",
   src2:"<b>Entry rules</b> (e-Arrival Card, K-ETA) can change — please check the official sites before you fly.",
-  src3:"Prepared by EJ."
+  src3:"Prepared by EJ.",
+  locK:"Your base", chg:"Change", fold:"Close", tabH:"By hotel or address", tabHs:"Hotel", tabA:"By area", tabAs:"Area", qPh:"Hotel name or address (e.g. Lotte Hotel Seoul)", find:"Search", myLoc:"My location", myPlace:"My location", seeking:"Searching…", locating:"Finding your location…", noRes:"Nothing found in the Seoul area. Try the hotel’s English name (e.g. The Shilla Seoul), or tap “My location” if you are at the hotel.", geoFail:"Could not get your location. Allow location access in your browser, or search for your hotel.", geoOut:"Your location is outside the Seoul area, so it was not used. Search for your hotel or choose an area.", srchErr:"Search is not available right now. Please try again in a moment, or choose an area.", aptIcn:"Incheon Airport (ICN)", aptGmp:"Gimpo Airport (GMP)", src4:"<b>Hotel and address search:</b> © OpenStreetMap contributors (Photon, Nominatim). Your location is used only in this browser. Station list: Wikidata.",
+  mins:m=>`${m} min`, aptNear:z=>`Usual route to the ${z} area nearby:`
 },
 es:{
   apt:{ddp:["<b>Gimpo (GMP):</b> la línea 5 de metro va directa a la estación Dongdaemun History & Culture Park (unos 45–50 min).","<b>Incheon (ICN):</b> tren AREX hasta Seoul Station y después línea 4 hasta Dongdaemun History & Culture Park (en total, aprox. 1 h 30 min), o taxi (1 h o más, según el tráfico)."],
@@ -496,7 +567,7 @@ es:{
   zoneD:{md:"Calles comerciales y comida callejera, a pocos minutos a pie de Namsan y la N Seoul Tower.",ddp:"Dongdaemun Design Plaza, centros de moda abiertos hasta tarde y el mercado de Gwangjang cerca.",ch:"Palacios, la plaza Gwanghwamun, el arroyo Cheonggyecheon y Deoksugung: el centro histórico.",sst:"La principal estación de tren de Seúl: AREX a los dos aeropuertos y trenes KTX a toda Corea.",hd:"Barrio universitario con música indie, artistas callejeros, cafés y vida nocturna; el AREX va directo a los dos aeropuertos.",gn:"Moderno distrito de negocios y compras, con galería comercial subterránea y animada vida nocturna; COEX y la Biblioteca Starfield están a pocas paradas por la línea 2."},
   selected:"Seleccionado", sumSt:"Metro más cercano", sumApt:"Desde el aeropuerto", updated:h=>`Página actualizada para ${h}`, stL:x=>`Estación ${x.en}`,
   hotelNote:"Elija la zona donde se aloja. Las distancias, cómo moverse, los lugares para comer y los mapas de esta página se adaptan a esa zona. Su elección se recuerda en este dispositivo.",
-  nBefore:"Antes de viajar", nAround:"Cómo moverse", nGood:"Información útil", nDep:"Salida", nTodo:"Qué hacer cerca", nHer:"Patrimonio Mundial", herLead:(p,n)=>`Los ${p} bienes de Corea inscritos en el Patrimonio Mundial de la UNESCO: ${n} lugares que se pueden visitar, con la distancia desde Seúl. Pulse un lugar para ver en el mapa la ruta desde Seúl.`, herNote:"Los tiempos de viaje son aproximados (desde Seoul Station; Jeju desde el aeropuerto de Gimpo). Los tiempos del mapa de Google son estimaciones en directo y pueden incluir largas esperas fuera del horario diurno: consulte los horarios en NAVER Map (en inglés). Ubicaciones recopiladas por EJ en NAVER Map. Algunos bienes tienen más componentes que los indicados (p. ej., 40 tumbas reales Joseon y 9 academias seowon).", herMapHint:"Corea del Sur — pulse un lugar para ver la ruta desde Seúl", herCnt:n=>n===1?"1 lugar para visitar":`${n} lugares para visitar`, natural:"Natural", cultural:"Cultural", hRoute:"Ruta desde Seúl (NAVER Map) ↗", nPl:"Lugar en NAVER Map ↗", hvYear:"Por año de inscripción", hvRegion:"Por región", nFood:"Comida coreana", foodLead:"28 platos para probar en Corea, con su nombre en coreano para poder señalarlo, además de lugares para comer cerca de donde se aloja y restaurantes internacionales en Seúl.", spotsH:"Para comer cerca de su zona", dishesH:"28 platos coreanos para probar", intlH:"¿Le apetece otra cosa? Restaurantes internacionales en Seúl", intlLead:"Una breve selección de restaurantes reconocidos de cocina china, japonesa, tailandesa, vietnamita, italiana, india y española. Reserve con antelación en los de gama alta.", intlNote:"Información de restaurantes revisada en noviembre de 2026 (Guía MICHELIN Seúl y otras fuentes públicas). Los horarios y las reservas cambian: compruébelos antes de ir.", photo:"Foto", foodPhNote:"Fotos de los platos: Wikimedia Commons, con las licencias libres indicadas en cada foto (pulse el crédito para ver el original). Cada restaurante presenta los platos a su manera.", spicy:"Picante", veg:"Vegetariano", vegOpt:"Opción vegetariana", nBeyond:"Más allá de Seúl", beyondLead:"¿Le quedan días en Corea? Estos son algunos de los destinos que más recomiendan las guías de viaje: historia, patrimonio de la UNESCO, gastronomía y naturaleza, todos accesibles desde Seúl en tren o con un vuelo corto. Pulse un destino para ver la distancia y la ruta en KTX, autobús o avión desde Seúl.", bmapNote:"Los tiempos del mapa son estimaciones de transporte público de Google. NAVER Map (en inglés) también muestra trenes KTX, autobuses exprés y vuelos; billetes de KTX: letskorail.com.", beyondNote:"Selección basada en destinos frecuentemente recomendados en las guías de viaje sobre Corea. Los tiempos de viaje son aproximados; consulte los horarios (Korail: letskorail.com) antes de salir.",
+  nBefore:"Antes de viajar", nAround:"Cómo moverse", nGood:"Información útil", nDep:"Salida", nTodo:"Qué hacer cerca", nHer:"Patrimonio Mundial", herLead:(p,n)=>`Los ${p} bienes de Corea inscritos en el Patrimonio Mundial de la UNESCO: ${n} lugares que se pueden visitar, con la distancia desde su punto de partida. Pulse un lugar para ver en el mapa la ruta desde su punto de partida.`, herNote:"Los tiempos de viaje son aproximados (desde Seoul Station; Jeju desde el aeropuerto de Gimpo). Los tiempos del mapa de Google son estimaciones en directo y pueden incluir largas esperas fuera del horario diurno: consulte los horarios en NAVER Map (en inglés). Ubicaciones recopiladas por EJ en NAVER Map. Algunos bienes tienen más componentes que los indicados (p. ej., 40 tumbas reales Joseon y 9 academias seowon).", herMapHint:"Corea del Sur — pulse un lugar para ver la ruta desde su punto de partida", herCnt:n=>n===1?"1 lugar para visitar":`${n} lugares para visitar`, natural:"Natural", cultural:"Cultural", hRoute:"Ruta desde Seúl (NAVER Map) ↗", nPl:"Lugar en NAVER Map ↗", hvYear:"Por año de inscripción", hvRegion:"Por región", nFood:"Comida coreana", foodLead:"28 platos para probar en Corea, con su nombre en coreano para poder señalarlo, además de lugares para comer cerca de donde se aloja y restaurantes internacionales en Seúl.", spotsH:"Para comer cerca de su zona", dishesH:"28 platos coreanos para probar", intlH:"¿Le apetece otra cosa? Restaurantes internacionales en Seúl", intlLead:"Una breve selección de restaurantes reconocidos de cocina china, japonesa, tailandesa, vietnamita, italiana, india y española. Reserve con antelación en los de gama alta.", intlNote:"Información de restaurantes revisada en noviembre de 2026 (Guía MICHELIN Seúl y otras fuentes públicas). Los horarios y las reservas cambian: compruébelos antes de ir.", photo:"Foto", foodPhNote:"Fotos de los platos: Wikimedia Commons, con las licencias libres indicadas en cada foto (pulse el crédito para ver el original). Cada restaurante presenta los platos a su manera.", spicy:"Picante", veg:"Vegetariano", vegOpt:"Opción vegetariana", nBeyond:"Más allá de Seúl", beyondLead:"¿Le quedan días en Corea? Estos son algunos de los destinos que más recomiendan las guías de viaje: historia, patrimonio de la UNESCO, gastronomía y naturaleza, todos accesibles desde Seúl en tren o con un vuelo corto. Pulse un destino para ver la distancia y la ruta en KTX, autobús o avión desde su punto de partida.", bmapNote:"Los tiempos del mapa son estimaciones de transporte público de Google. NAVER Map (en inglés) también muestra trenes KTX, autobuses exprés y vuelos; billetes de KTX: letskorail.com.", beyondNote:"Selección basada en destinos frecuentemente recomendados en las guías de viaje sobre Corea. Los tiempos de viaje son aproximados; consulte los horarios (Korail: letskorail.com) antes de salir.",
   gmap:"Google Maps ↗", dir:"Cómo llegar ↗", nmap:"NAVER Map ↗", onMap:"Ver en el mapa", info:"Más información ↗", gRoute:"Ruta en Google Maps ↗", nRoute:"NAVER Map (inglés) ↗", fromSeoul:k=>`≈ ${k} km de Seúl (en línea recta)`, kor:"Corea del Sur — pulse un destino para ver la ruta desde Seúl",
   before:[
     {req:true,k:"Obligatorio",h:"Tarjeta de llegada electrónica (e-Arrival Card)",p:"Todos los visitantes extranjeros deben presentar en línea la e-Arrival Card de Corea <b>en los 3 días anteriores a la llegada</b>. Es gratuita. Tenga a mano el pasaporte y el número de vuelo, y la dirección de su alojamiento.",btn:["Rellenar la e-Arrival Card ↗","https://www.e-arrivalcard.go.kr/"],note:"Use solo la web oficial del gobierno (e-arrivalcard.go.kr). Las webs que cobran no son oficiales."},
@@ -521,7 +592,7 @@ es:{
   dep:[{k:"Salida · Incheon (ICN)",h:"ICN Smart Pass — salida más rápida",p:"¿Vuelve desde el <b>aeropuerto de Incheon</b>? Regístrese una vez en la app gratuita <b>ICN SmartPass</b> y pase desde la entrada de salidas hasta la puerta de embarque con <b>reconocimiento facial</b>, sin mostrar el pasaporte y la tarjeta de embarque en cada control.",list:["<b>1.</b> Escanee su pasaporte (evite reflejos); se necesita pasaporte electrónico","<b>2.</b> Registre su rostro en la app","<b>3.</b> Añada su tarjeta de embarque: código QR móvil o código de barras en papel (no es necesario si se añade automáticamente)","¿Sin app? Puede registrarse en un quiosco de autofacturación del aeropuerto.","Lleve igualmente el pasaporte y la tarjeta de embarque, no en el equipaje facturado. A partir de 7 años; menores de 14 necesitan consentimiento de un tutor. Los datos faciales se guardan 5 años."],links:[["App Store ↗","https://apps.apple.com/kr/app/icn-smartpass-%EC%9D%B8%EC%B2%9C%EA%B3%B5%ED%95%AD-%EC%8A%A4%EB%A7%88%ED%8A%B8%ED%8C%A8%EC%8A%A4/id6443837919"],["Google Play ↗","https://play.google.com/store/apps/details?id=kr.airport.android.smartpass"],["Cómo funciona (aeropuerto de Incheon) ↗","https://sps-mapi.airport.kr:8420/resources/html/info_smartpass.html"]]}],
   cat:{"12":"Lugares de interés","14":"Cultura","39":"Comida y cafés","38":"Compras","28":"Paseos y ocio","T":"Paradas del City Tour Bus"},
   all:"Todo", vCat:"Por categoría", vNear:"Más cerca primero",
-  todoLead:h=>`Lugares populares del centro de Seúl (Jung-gu y Jongno-gu), ordenados por distancia desde ${h}. Pulse un lugar para verlo en el mapa junto con su zona y la ruta en transporte público. Los nombres y descripciones están en inglés.`,
+  todoLead:h=>`Lugares populares del centro de Seúl (Jung-gu y Jongno-gu), ordenados por distancia desde ${h}. Pulse un lugar para verlo en el mapa junto con su punto de partida y la ruta en transporte público. Los nombres y descripciones están en inglés.`,
   tourSpan:"Seoul City Tour Bus — ruta Centro, Palacios y Namsan · sube y baja libremente · 15 paradas en orden de ruta · consulte tarifas y horarios a bordo · no circula los lunes",
   walk:m=>m<60?`~${Math.max(1,m)} min a pie`:`~${Math.floor(m/60)} h ${m%60} min a pie`, far:"mejor en metro o taxi",
   fromH:"desde su zona", none:"No hay lugares en esta categoría.",
@@ -535,7 +606,9 @@ es:{
   ],
   src1:"<b>Lugares:</b> seleccionados entre los más vistos de VisitKorea, la web oficial de la Organización de Turismo de Corea (consulta: 22 oct. 2026). Nombres, descripciones, direcciones y fotos © Korea Tourism Organization. Las distancias son en línea recta y los tiempos a pie, estimados.",
   src2:"<b>Las normas de entrada</b> (e-Arrival Card, K-ETA) pueden cambiar: consulte las webs oficiales antes de viajar.",
-  src3:"Elaborado por EJ."
+  src3:"Elaborado por EJ.",
+  locK:"Su punto de partida", chg:"Cambiar", fold:"Cerrar", tabH:"Por hotel o dirección", tabHs:"Hotel", tabA:"Por zona", tabAs:"Zona", qPh:"Nombre del hotel o dirección (p. ej. Lotte Hotel Seoul)", find:"Buscar", myLoc:"Mi ubicación", myPlace:"Mi ubicación", seeking:"Buscando…", locating:"Buscando su ubicación…", noRes:"No se encontró nada en la zona de Seúl. Pruebe con el nombre del hotel en inglés (p. ej. The Shilla Seoul) o pulse «Mi ubicación» si está en el hotel.", geoFail:"No se pudo obtener su ubicación. Permita el acceso a la ubicación en el navegador o busque su hotel.", geoOut:"Su ubicación está fuera de la zona de Seúl, así que no se usó. Busque su hotel o elija una zona.", srchErr:"La búsqueda no está disponible ahora. Inténtelo de nuevo en un momento o elija una zona.", aptIcn:"Aeropuerto de Incheon (ICN)", aptGmp:"Aeropuerto de Gimpo (GMP)", src4:"<b>Búsqueda de hotel y dirección:</b> © colaboradores de OpenStreetMap (Photon, Nominatim). Su ubicación solo se usa en este navegador. Lista de estaciones: Wikidata.",
+  mins:m=>`${m} min`, aptNear:z=>`Ruta habitual hacia la zona cercana de ${z}:`
 },
 ko:{
   apt:{ddp:["<b>김포공항(GMP):</b> 지하철 5호선으로 동대문역사문화공원역까지 바로(약 45–50분).","<b>인천공항(ICN):</b> 공항철도로 서울역, 이후 4호선으로 동대문역사문화공원역(모두 약 1시간 30분), 또는 택시(교통 상황에 따라 약 1시간 이상)."],
@@ -550,7 +623,7 @@ ko:{
   zoneD:{md:"쇼핑 거리와 길거리 음식, 남산·N서울타워까지 걸어서 가깝습니다.",ddp:"동대문디자인플라자, 밤늦게까지 여는 패션몰, 가까운 광장시장.",ch:"고궁, 광화문광장, 청계천, 덕수궁 — 서울의 역사 중심지.",sst:"서울의 대표 기차역: 두 공항으로 가는 공항철도, 전국으로 가는 KTX.",hd:"인디 음악·거리 공연·카페·밤 문화의 대학가. 공항철도로 두 공항까지 바로 갑니다.",gn:"업무·쇼핑 중심가. 지하상가와 활기찬 밤 문화, 2호선 몇 정거장 거리에 코엑스·별마당 도서관."},
   selected:"선택됨", sumSt:"가까운 지하철역", sumApt:"공항에서 오는 길", updated:h=>`${h} 기준으로 바꿨습니다`, stL:x=>x.kr,
   hotelNote:"묵는 지역을 고르세요. 거리, 이동 안내, 먹거리, 지도가 고른 지역 기준으로 바뀝니다. 고른 지역은 이 기기에 기억됩니다.",
-  nBefore:"출발 전 준비", nAround:"이동", nGood:"생활 정보", nDep:"출국", nTodo:"주변 볼거리", nHer:"세계유산", herLead:(p,n)=>`한국의 유네스코 세계유산 ${p}건 — 방문할 수 있는 ${n}곳과 서울에서의 거리. 장소를 누르면 서울에서 가는 경로가 지도에 나옵니다.`, herNote:"소요 시간은 대략입니다(서울역 기준, 제주는 김포공항 기준). 지도의 시간은 실시간 추정이라 낮 시간이 아니면 대기 시간이 길게 포함될 수 있습니다 — 시간표는 네이버 지도에서 확인하세요. 장소 목록은 EJ가 네이버 지도에 정리한 것입니다. 일부 유산은 여기 실은 것보다 구성 요소가 많습니다(예: 조선왕릉 40기, 서원 9곳).", herMapHint:"대한민국 — 장소를 누르면 서울에서 가는 경로가 나옵니다", herCnt:n=>`방문할 곳 ${n}곳`, natural:"자연유산", cultural:"문화유산", hRoute:"서울 출발 경로(네이버 지도) ↗", nPl:"네이버 지도 장소 ↗", hvYear:"등재 연도순", hvRegion:"지역별", nFood:"한국 음식", foodLead:"한국에 있는 동안 맛볼 음식 28가지(한글 이름을 보여 주며 주문할 수 있게), 숙소 주변 먹거리, 서울의 해외 음식점.", spotsH:"숙소 주변 먹거리", dishesH:"꼭 맛볼 한국 음식 28가지", intlH:"다른 음식이 생각날 때 — 서울의 해외 음식점", intlLead:"평이 좋은 중식·일식·태국·베트남·이탈리아·인도·스페인 음식점을 추렸습니다. 고급 식당은 미리 예약하세요.", intlNote:"음식점 정보는 2026년 11월에 확인했습니다(미쉐린 가이드 서울 등 공개 자료). 영업시간과 예약 방법은 바뀔 수 있으니 가기 전에 확인하세요.", photo:"사진", foodPhNote:"음식 사진: 위키미디어 공용, 사진마다 표시한 자유 라이선스(표기를 누르면 원본). 식당마다 모양은 다를 수 있습니다.", spicy:"매운맛", veg:"채식", vegOpt:"채식 가능", nBeyond:"서울 밖 여행지", beyondLead:"한국에서 며칠 더 머문다면? 여행 가이드가 자주 추천하는 곳들입니다 — 역사, 유네스코 유산, 음식, 자연. 모두 서울에서 기차나 짧은 비행으로 갈 수 있습니다. 여행지를 누르면 거리와 서울에서 가는 KTX·버스·항공 경로가 나옵니다.", bmapNote:"지도의 소요 시간은 대중교통 추정치입니다. 네이버 지도에서 KTX·고속버스·항공편도 볼 수 있습니다. KTX 예매: letskorail.com.", beyondNote:"한국 여행 가이드에서 자주 추천되는 여행지를 기준으로 골랐습니다. 소요 시간은 대략이니 출발 전에 시간표(코레일: letskorail.com)를 확인하세요.",
+  nBefore:"출발 전 준비", nAround:"이동", nGood:"생활 정보", nDep:"출국", nTodo:"주변 볼거리", nHer:"세계유산", herLead:(p,n)=>`한국의 유네스코 세계유산 ${p}건 — 방문할 수 있는 ${n}곳과 기준 위치에서의 거리. 장소를 누르면 기준 위치에서 가는 경로가 지도에 나옵니다.`, herNote:"소요 시간은 대략입니다(서울역 기준, 제주는 김포공항 기준). 지도의 시간은 실시간 추정이라 낮 시간이 아니면 대기 시간이 길게 포함될 수 있습니다 — 시간표는 네이버 지도에서 확인하세요. 장소 목록은 EJ가 네이버 지도에 정리한 것입니다. 일부 유산은 여기 실은 것보다 구성 요소가 많습니다(예: 조선왕릉 40기, 서원 9곳).", herMapHint:"대한민국 — 장소를 누르면 기준 위치에서 가는 경로가 나옵니다", herCnt:n=>`방문할 곳 ${n}곳`, natural:"자연유산", cultural:"문화유산", hRoute:"서울 출발 경로(네이버 지도) ↗", nPl:"네이버 지도 장소 ↗", hvYear:"등재 연도순", hvRegion:"지역별", nFood:"한국 음식", foodLead:"한국에 있는 동안 맛볼 음식 28가지(한글 이름을 보여 주며 주문할 수 있게), 숙소 주변 먹거리, 서울의 해외 음식점.", spotsH:"숙소 주변 먹거리", dishesH:"꼭 맛볼 한국 음식 28가지", intlH:"다른 음식이 생각날 때 — 서울의 해외 음식점", intlLead:"평이 좋은 중식·일식·태국·베트남·이탈리아·인도·스페인 음식점을 추렸습니다. 고급 식당은 미리 예약하세요.", intlNote:"음식점 정보는 2026년 11월에 확인했습니다(미쉐린 가이드 서울 등 공개 자료). 영업시간과 예약 방법은 바뀔 수 있으니 가기 전에 확인하세요.", photo:"사진", foodPhNote:"음식 사진: 위키미디어 공용, 사진마다 표시한 자유 라이선스(표기를 누르면 원본). 식당마다 모양은 다를 수 있습니다.", spicy:"매운맛", veg:"채식", vegOpt:"채식 가능", nBeyond:"서울 밖 여행지", beyondLead:"한국에서 며칠 더 머문다면? 여행 가이드가 자주 추천하는 곳들입니다 — 역사, 유네스코 유산, 음식, 자연. 모두 서울에서 기차나 짧은 비행으로 갈 수 있습니다. 여행지를 누르면 거리와 기준 위치에서 가는 KTX·버스·항공 경로가 나옵니다.", bmapNote:"지도의 소요 시간은 대중교통 추정치입니다. 네이버 지도에서 KTX·고속버스·항공편도 볼 수 있습니다. KTX 예매: letskorail.com.", beyondNote:"한국 여행 가이드에서 자주 추천되는 여행지를 기준으로 골랐습니다. 소요 시간은 대략이니 출발 전에 시간표(코레일: letskorail.com)를 확인하세요.",
   gmap:"구글 지도 ↗", dir:"길찾기 ↗", nmap:"네이버 지도 ↗", onMap:"지도에서 보기", info:"자세히 ↗", gRoute:"구글 지도 경로 ↗", nRoute:"네이버 지도 길찾기 ↗", fromSeoul:k=>`서울에서 직선거리 약 ${k}km`, kor:"대한민국 — 여행지를 누르면 서울에서 가는 경로가 나옵니다",
   before:[
     {req:true,k:"필수",h:"전자입국신고서(e-Arrival Card)",p:"모든 외국인 방문객은 <b>입국 3일 전부터</b> 온라인으로 전자입국신고서를 제출해야 합니다. 무료입니다. 여권과 항공편 번호를 준비하고, 숙소 주소를 쓰세요.",btn:["전자입국신고서 작성 ↗","https://www.e-arrivalcard.go.kr/"],note:"정부 공식 사이트(e-arrivalcard.go.kr)만 이용하세요. 수수료를 받는 사이트는 공식 사이트가 아닙니다."},
@@ -575,7 +648,7 @@ ko:{
   dep:[{k:"출국 · 인천공항(ICN)",h:"ICN 스마트패스 — 빠른 출국",p:"<b>인천공항</b>에서 출국하나요? 무료 <b>ICN 스마트패스</b> 앱에 한 번만 등록하면, 출국장 입구부터 탑승구까지 단계마다 여권·탑승권을 보여 주는 대신 <b>얼굴 인식</b>으로 통과합니다.",list:["<b>1.</b> 여권 스캔(빛 반사 주의) — 전자여권이어야 합니다","<b>2.</b> 앱에서 얼굴 등록","<b>3.</b> 탑승권 등록: 모바일 QR 코드나 종이 탑승권 바코드(자동 등록되면 생략)","앱이 없으면 공항 셀프 체크인 키오스크에서 등록할 수 있습니다.","여권과 탑승권은 꼭 지니고 다니세요 — 부치는 짐에 넣지 마세요. 7세 이상, 14세 미만은 보호자 동의가 필요합니다. 얼굴 정보는 5년간 보관됩니다."],links:[["앱 스토어 ↗","https://apps.apple.com/kr/app/icn-smartpass-%EC%9D%B8%EC%B2%9C%EA%B3%B5%ED%95%AD-%EC%8A%A4%EB%A7%88%ED%8A%B8%ED%8C%A8%EC%8A%A4/id6443837919"],["구글 플레이 ↗","https://play.google.com/store/apps/details?id=kr.airport.android.smartpass"],["이용 방법(인천공항) ↗","https://sps-mapi.airport.kr:8420/resources/html/info_smartpass.html"]]}],
   cat:{"12":"관광지","14":"문화","39":"맛집·카페","38":"쇼핑","28":"산책·레저","T":"서울시티투어버스 정류장"},
   all:"전체", vCat:"카테고리별", vNear:"가까운 순",
-  todoLead:h=>`서울 도심(중구·종로구)의 인기 장소를 ${h}에서 가까운 순으로 모았습니다. 장소를 누르면 고른 지역과 함께 지도에 나오고 대중교통 경로를 볼 수 있습니다.`,
+  todoLead:h=>`서울 도심(중구·종로구)의 인기 장소를 ${h}에서 가까운 순으로 모았습니다. 장소를 누르면 기준 위치와 함께 지도에 나오고 대중교통 경로를 볼 수 있습니다.`,
   tourSpan:"서울시티투어버스 — 도심·고궁·남산 코스 · 자유롭게 타고 내림 · 경로 순서대로 정류장 15곳 · 요금·시간표는 차내에서 확인 · 월요일 운휴",
   walk:m=>m<60?`걸어서 약 ${Math.max(1,m)}분`:`걸어서 약 ${Math.floor(m/60)}시간 ${m%60}분`, far:"지하철·택시 권장",
   fromH:"(고른 지역에서)", none:"이 카테고리에는 장소가 없습니다.",
@@ -589,7 +662,9 @@ ko:{
   ],
   src1:"<b>장소:</b> 한국관광공사 공식 사이트 VisitKorea에서 조회수가 많은 곳을 골랐습니다(2026년 10월 22일 조회). 이름·설명·주소·사진 © 한국관광공사. 거리는 직선거리이고 도보 시간은 추정치입니다.",
   src2:"<b>입국 규정</b>(전자입국신고서, K-ETA)은 바뀔 수 있으니 출발 전에 공식 사이트를 확인하세요.",
-  src3:"EJ가 만들었습니다."
+  src3:"EJ가 만들었습니다.",
+  locK:"기준 위치", chg:"바꾸기", fold:"접기", tabH:"호텔로 선택", tabHs:"호텔로", tabA:"지역으로 선택", tabAs:"지역으로", qPh:"호텔 이름이나 주소 (예: Lotte Hotel Seoul)", find:"찾기", myLoc:"지금 내 위치", myPlace:"내 위치", seeking:"찾는 중…", locating:"위치를 확인하는 중…", noRes:"서울·수도권에서 찾지 못했습니다. 호텔 영어 이름(예: The Shilla Seoul)으로 다시 찾거나, 호텔에 있다면 ‘지금 내 위치’를 누르세요.", geoFail:"위치를 가져오지 못했습니다. 브라우저에서 위치 사용을 허용하거나 호텔을 검색하세요.", geoOut:"지금 위치가 서울·수도권 밖이라 쓰지 않았습니다. 호텔을 검색하거나 지역으로 고르세요.", srchErr:"지금은 검색이 되지 않습니다. 잠시 뒤 다시 하거나 지역으로 고르세요.", aptIcn:"인천공항(ICN)", aptGmp:"김포공항(GMP)", src4:"<b>호텔·주소 검색:</b> © OpenStreetMap 기여자(Photon, Nominatim). 내 위치는 이 브라우저 안에서만 씁니다. 역 목록: 위키데이터.",
+  mins:m=>`${m}분`, aptNear:z=>`가까운 ${z} 지역으로 오는 일반 경로:`
 }};
 
 /* ── ja / zh: UI texts (T_EXTRA) and data translations (I18N) live in i18n.js ── */
@@ -614,14 +689,26 @@ const qs=new URLSearchParams(location.search);
 const navL=(navigator.language||"").slice(0,2).toLowerCase();
 let lang=(qs.get("lang")||store.get("sgLang")||(["es","ja","ko","zh"].includes(navL)?navL:"en"));if(!T[lang])lang="en";
 let FS=+store.get("sgFs")||1;if(![1,1.15,1.3].includes(FS))FS=1;
-let hotel=AREAS.find(h=>h.id===qs.get("area"))||AREAS.find(h=>h.id===store.get("sgArea"))||AREAS.find(h=>h.id===DEFAULT_AREA)||AREAS[0];
+/* base location = one of AREAS, or a custom place {custom:true, n:name, lat, lng, me:true for "my location"} (Seoul capital-area box only) */
+const BOX={w:126.3,s:36.9,e:127.6,n:38.1};
+const inBox=(lat,lng)=>isFinite(lat)&&isFinite(lng)&&lat>=BOX.s&&lat<=BOX.n&&lng>=BOX.w&&lng<=BOX.e;
+function placeFrom(o){if(!o||!inBox(+o.lat,+o.lng))return null;const lat=+o.lat,lng=+o.lng,me=!!+o.me;
+  return {id:"x",custom:true,me,n:String(o.n||"").slice(0,80)||(lat.toFixed(4)+", "+lng.toFixed(4)),lat,lng}}
+const qAt=(qs.get("at")||"").split(",");
+let hotel=AREAS.find(h=>h.id===qs.get("area"))||(qAt.length===2?placeFrom({n:qs.get("pn"),lat:qAt[0],lng:qAt[1]}):null)
+  ||placeFrom((()=>{try{return JSON.parse(store.get("sgPlace")||"null")}catch(e){return null}})())
+  ||AREAS.find(h=>h.id===store.get("sgArea"))||AREAS.find(h=>h.id===DEFAULT_AREA)||AREAS[0];
 let cat="all", mapSel=null; /* every category list is nearest-first (City Tour Bus stops: route order) */
 const t=()=>T[lang];
 const DL=()=>lang==="ko"?"kr":lang; /* data objects keep Korean *names* in "ko"; Korean-language text is in "kr" */
 const isKo=()=>lang==="ko", nLang=()=>({ko:"ko",ja:"ja",zh:"zh"})[lang]||"en", hl=()=>lang==="zh"?"zh-CN":lang;
 const pair=(g,n)=>isKo()?n+g:g+n; /* Korean version: NAVER link first */
 const nm=o=>isKo()&&o.kr?o.kr:o.en;
-const hName=()=>t().zoneN[hotel.id];
+const hName=()=>hotel.custom?(hotel.me?t().myPlace:hotel.n):t().zoneN[hotel.id];
+const baseEn=()=>hotel.custom?(hotel.me?"My location":hotel.n):T.en.zoneN[hotel.id];
+const baseKo=()=>hotel.custom?(hotel.me?hotel.lat.toFixed(5)+","+hotel.lng.toFixed(5):hotel.n):hotel.ko;
+/* start point for routes to heritage sites and trips beyond Seoul */
+const basePt=()=>({en:hName(),kr:hName(),lat:hotel.lat,lng:hotel.lng,base:true});
 const plName=p=>isKo()?p.ko:(p.nm&&p.nm[lang])||p.en;
 const stN=x=>isKo()?x.kr:(x.nm&&x.nm[lang])||x.en;
 const $=id=>document.getElementById(id);
@@ -675,40 +762,79 @@ function setMap(id,gsrc,spec){const f=$(id);f.dataset.g=gsrc;let d=$(id+"Nv");
     NV[id+"o"]=o}).catch(()=>{nvFail=true;d.hidden=true;f.hidden=false;f.src=gsrc})}
 
 /* ── map ── */
-function showMap(p,scroll){mapSel=p;const H={en:T.en.zoneN[hotel.id],lat:hotel.lat,lng:hotel.lng};
+function showMap(p,scroll){mapSel=p;const H={en:baseEn(),lat:hotel.lat,lng:hotel.lng};
   const same=p.lat==null||hav(hotel.lat,hotel.lng,p.lat,p.lng)<0.05;
   if(same){const q=p.lat==null?p:{...H,z:16};setMap("map",embed(q),q.lat!=null?{p:q,z:16}:{c:[hotel.lat,hotel.lng],z:15});$("mapName").textContent=p.label||p.en;
-    $("mapLinks").innerHTML=pair(`<a href="${gPlace(q)}" target="_blank" rel="noopener">${t().gmap}</a>`,`<a href="https://map.naver.com/p/search/${enc(p.ko||hotel.ko)}" target="_blank" rel="noopener">${t().nmap}</a>`)}
+    $("mapLinks").innerHTML=pair(`<a href="${gPlace(q)}" target="_blank" rel="noopener">${t().gmap}</a>`,`<a href="https://map.naver.com/p/search/${enc(p.ko||baseKo())}" target="_blank" rel="noopener">${t().nmap}</a>`)}
   else{setMap("map",gRouteEmbed(ll(H),ll(p),false,H,p,$("map")),{a:{...H,n:H.en},b:{lat:p.lat,lng:p.lng,n:p.label||p.en}});$("mapName").textContent=`${hName()} → ${p.label||p.en} · ${fmt(km(p))}`;
     $("mapLinks").innerHTML=routeLinks(H,{en:p.label||p.en,lat:p.lat,lng:p.lng})}
   document.querySelectorAll(".card.on").forEach(c=>c.classList.remove("on"));if(p.i!=null){const c=$("p"+p.i);if(c)c.classList.add("on")}
   if(scroll)$("mapbox").scrollIntoView({block:"start"})}
-const hotelPlace=()=>({en:T.en.zoneN[hotel.id],ko:hotel.ko,lat:hotel.lat,lng:hotel.lng,label:hName(),z:16});
+const hotelPlace=()=>({en:baseEn(),ko:baseKo(),lat:hotel.lat,lng:hotel.lng,label:hName(),z:16});
 
-/* ── header: area picker (radio cards) + summary of what this area changes ── */
+/* ── header: base location — one-line bar; opens to index tabs: by hotel/address (OpenStreetMap search, my location) | by area ── */
 const dH=(h,p)=>hav(h.lat,h.lng,p.lat,p.lng);
 const lnB=l=>l.map(n=>`<span class="ln l${n}">${LNAME[n]?(isKo()&&LNAME[n].bko)||LNAME[n].b:n}</span>`).join("");
-function nearStFor(h){return STATIONS.map(x=>({...x,d:dH(h,x)})).sort((a,b)=>a.d-b.d).filter((x,i)=>i<1||x.d<0.75).slice(0,3)}
-function renderHotel(){
-  $("hList").innerHTML=AREAS.map(h=>{const x=nearStFor(h)[0],on=h===hotel;
-    return `<label class="ho${on?" on":""}"><input type="radio" name="hotelPick" value="${h.id}"${on?" checked":""}><span class="dot" aria-hidden="true"></span><span class="nm">${esc(t().zoneN[h.id])}</span><span class="mt">${lnB(x.l)} ${esc(t().stL(x))}</span></label>`}).join("");
-  const hp=hotelPlace(),st=nearStFor(hotel);
-  $("hSum").innerHTML=`<div class="hx-top"><span class="tag hot">${t().selected}</span><div class="hx-nm">${esc(hName())}</div>
-    <div class="hx-ad">${esc(t().zoneD[hotel.id])}</div>
-    <div class="lk">${pair(`<a href="${gPlace(hp)}" target="_blank" rel="noopener">${t().gmap}</a>`,`<a href="https://map.naver.com/p/search/${enc(hotel.ko)}" target="_blank" rel="noopener">${t().nmap}</a>`)}<button type="button" id="hOnMap">${t().onMap}</button></div></div>
-    <dl class="hx-rows">
-      <div><dt>${t().sumSt}</dt><dd><ul>${st.map(x=>`<li>${lnB(x.l)} <b>${esc(t().stL(x))}</b> <span class="hx-mut">· ${t().walk(walkMin(x.d))}</span></li>`).join("")}</ul></dd></div>
-      <div><dt>${t().sumApt}</dt><dd><ul>${t().apt[hotel.id].map(x=>`<li>${x}</li>`).join("")}</ul></dd></div>
-    </dl>`;
+const ST_ALL=(typeof STATIONS_ALL!=="undefined"?STATIONS_ALL:[]).map(r=>({kr:r[0],en:r[1],nm:{ja:r[2]||r[1],zh:r[3]||r[1]},l:r[4],lat:r[5],lng:r[6]}));
+function nearStFor(h){const L=h.custom&&ST_ALL.length?ST_ALL:STATIONS;return L.map(x=>({...x,d:dH(h,x)})).sort((a,b)=>a.d-b.d).filter((x,i)=>i<1||x.d<0.75).slice(0,3)}
+let lxOpen=false,lxTab="h",lxList=[],lxMsg="",lxBusy=false;
+function renderLoc(){
+  const st=nearStFor(hotel),x=st[0];
+  $("lxCur").textContent="📍 "+hName();
+  $("lxSt").innerHTML=x?`${lnB(x.l)} ${esc(t().stL(x))} · ${esc(t().walk(walkMin(x.d)))}`:"";
+  $("lxTg").textContent=lxOpen?t().fold+" ▴":t().chg+" ▾";$("lxTg").setAttribute("aria-expanded",lxOpen);
+  $("lxBody").hidden=!lxOpen;
+  ["h","a"].forEach(k=>{const b=$("lxTab"+k);b.setAttribute("aria-selected",lxTab===k);b.tabIndex=lxTab===k?0:-1;$("lxPane"+k).hidden=lxTab!==k});
+  $("lxQ").placeholder=t().qPh;$("lxQ").setAttribute("aria-label",t().qPh);$("lxGeo").title=t().myLoc;$("lxGeo").setAttribute("aria-label",t().myLoc);
+  $("lxFind").disabled=lxBusy;$("lxGeo").disabled=lxBusy;
+  $("lxRow").innerHTML=lxList.map((r,i)=>`<button type="button" class="lx-pill" data-r="${i}" aria-pressed="${!!(hotel.custom&&!hotel.me&&dH(hotel,r)<0.02)}">${esc(r.n)}${r.s?`<small>${esc(r.s)}</small>`:""}</button>`).join("");
+  $("lxRes").hidden=!lxList.length;
+  $("lxMsg").textContent=lxMsg;$("lxMsg").hidden=!lxMsg;
+  $("lxAreas").innerHTML=AREAS.map(h=>`<button type="button" class="lx-pill" data-area="${h.id}" aria-pressed="${h===hotel}">${esc(t().zoneN[h.id])}</button>`).join("");
+  $("lxSum").innerHTML=st.slice(0,2).map((x,i)=>`<span${i?' class="s2"':""}>${lnB(x.l)} <b>${esc(t().stL(x))}</b> ${esc(t().mins(walkMin(x.d)))}</span>`).join("")
+    +`<a href="#around" id="lxApt">${t().sumApt} ›</a><button type="button" id="hOnMap">${t().onMap}</button>`;
   $("hOnMap").onclick=()=>{document.getElementById("todo").scrollIntoView();showMap(hotelPlace(),false)};
 }
 let toastT=0;
 function toast(msg){const el=$("toast");el.textContent=msg;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{el.hidden=true},2600)}
-$("hList").addEventListener("change",e=>{const r=e.target.closest('input[name="hotelPick"]');if(!r)return;
-  hotel=AREAS.find(h=>h.id===r.value)||AREAS[0];store.set("sgArea",hotel.id);mapSel=null;
-  try{const u=new URL(location.href);u.searchParams.set("area",hotel.id);history.replaceState(null,"",u)}catch(x){}
-  renderAll();const c=document.querySelector('#hList input:checked');if(c)c.focus({preventScroll:true});
-  toast(t().updated(hName()));const m=$("hSum");m.classList.remove("flash");void m.offsetWidth;m.classList.add("flash")});
+function setBase(h){if(!h)return;hotel=h;mapSel=null;lxOpen=false;lxMsg="";
+  store.set("sgPlace",h.custom?JSON.stringify({n:h.me?"":h.n,lat:h.lat,lng:h.lng,me:h.me?1:0}):"");if(!h.custom)store.set("sgArea",h.id);
+  try{const u=new URL(location.href);["area","at","pn"].forEach(k=>u.searchParams.delete(k));
+    if(!h.custom)u.searchParams.set("area",h.id);else if(!h.me){u.searchParams.set("at",h.lat.toFixed(5)+","+h.lng.toFixed(5));u.searchParams.set("pn",h.n)}
+    history.replaceState(null,"",u)}catch(x){}
+  renderAll();$("lxTg").focus({preventScroll:true});
+  toast(t().updated(hName()));const m=$("hotelbox");m.classList.remove("flash");void m.offsetWidth;m.classList.add("flash")}
+/* search: Photon + Nominatim (OpenStreetMap), capital-area box; coordinates "37.56, 126.98" also work.
+   Korean queries: keep only results whose name/address contains a Korean word of the query (OSM returns unrelated places otherwise). */
+const hasKo=s=>/[가-힣]/.test(s);
+async function geoSearch(q){
+  const m=q.match(/^\s*(\d{2}\.\d+)\s*,\s*(\d{3}\.\d+)\s*$/);if(m)return inBox(+m[1],+m[2])?[{n:q.trim(),s:"",lat:+m[1],lng:+m[2]}]:[];
+  const P=fetch("https://photon.komoot.io/api/?"+new URLSearchParams({q,limit:"8",lat:"37.5665",lon:"126.978",bbox:"126.3,36.9,127.6,38.1",lang:isKo()?"default":"en"}))
+    .then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>j.features.map(f=>{const p=f.properties,[lng,lat]=f.geometry.coordinates,st=[p.street,p.housenumber].filter(Boolean).join(" ");
+      return {n:p.name||st,s:[p.name?st:"",p.district||p.locality||p.city||""].filter(Boolean).join(", "),lat,lng}}));
+  const N=fetch("https://nominatim.openstreetmap.org/search?"+new URLSearchParams({q,format:"jsonv2",limit:"6",countrycodes:"kr",viewbox:"126.3,38.1,127.6,36.9",bounded:"1","accept-language":isKo()?"ko":lang==="ja"?"ja,en":lang==="zh"?"zh,en":"en"}))
+    .then(r=>r.ok?r.json():Promise.reject(r.status)).then(a=>a.map(r=>{const parts=r.display_name.split(", "),n=r.name||parts[0];
+      return {n,s:parts.slice(1).filter(x=>x!==n&&!/^\d{5}$/.test(x)).slice(0,2).join(", "),lat:+r.lat,lng:+r.lon}}));
+  const rs=await Promise.allSettled([P,N]);if(rs.every(r=>r.status==="rejected"))throw new Error("search");
+  let all=rs.flatMap(r=>r.status==="fulfilled"?r.value:[]).filter(r=>r.n&&inBox(r.lat,r.lng));
+  if(hasKo(q)){const w=q.split(/[\s,]+/).filter(x=>hasKo(x)&&x.length>=2&&!/^(서울|서울시|서울특별시|호텔|한국)$/.test(x));
+    if(w.length)all=all.filter(r=>{const z=(r.n+r.s).replace(/\s/g,"");return w.some(x=>z.includes(x))})}
+  const out=[];for(const r of all)if(!out.some(o=>dH(o,r)<0.03))out.push(r);return out.slice(0,8)}
+$("lxTg").addEventListener("click",()=>{lxOpen=!lxOpen;if(lxOpen)lxTab="h";renderLoc();
+  if(lxOpen&&matchMedia("(hover:hover)").matches)$("lxQ").focus({preventScroll:true})});
+document.querySelector(".lx-tabs").addEventListener("click",e=>{const b=e.target.closest("button[data-lt]");if(!b)return;lxTab=b.dataset.lt;renderLoc()});
+document.querySelector(".lx-tabs").addEventListener("keydown",e=>{if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight")return;e.preventDefault();lxTab=lxTab==="h"?"a":"h";renderLoc();$("lxTab"+lxTab).focus()});
+$("lxAreas").addEventListener("click",e=>{const b=e.target.closest("button[data-area]");if(!b)return;setBase(AREAS.find(h=>h.id===b.dataset.area))});
+$("lxRow").addEventListener("click",e=>{const b=e.target.closest("button[data-r]");if(!b)return;setBase(placeFrom(lxList[+b.dataset.r]))});
+$("lxForm").addEventListener("submit",async e=>{e.preventDefault();const q=$("lxQ").value.trim();if(!q||lxBusy)return;
+  lxBusy=true;lxList=[];lxMsg=t().seeking;renderLoc();
+  try{lxList=await geoSearch(q);lxMsg=lxList.length?"":t().noRes}catch(x){lxList=[];lxMsg=t().srchErr}
+  lxBusy=false;renderLoc();const f=$("lxRow").querySelector("button");if(f)$("lxRow").scrollLeft=0});
+$("lxGeo").addEventListener("click",()=>{if(lxBusy)return;if(!navigator.geolocation){lxMsg=t().geoFail;renderLoc();return}
+  lxBusy=true;lxMsg=t().locating;renderLoc();
+  navigator.geolocation.getCurrentPosition(p=>{lxBusy=false;const lat=p.coords.latitude,lng=p.coords.longitude;
+      if(!inBox(lat,lng)){lxMsg=t().geoOut;renderLoc();return}setBase(placeFrom({me:1,lat,lng}))},
+    ()=>{lxBusy=false;lxMsg=t().geoFail;renderLoc()},{enableHighAccuracy:true,timeout:15000,maximumAge:60000})});
 
 /* ── info cards ── */
 function cards(arr){return arr.map(c=>`<div class="ic${c.req?" req":""}"><div class="k">${c.k}</div><h3>${c.h}</h3>${c.p?`<p>${c.p}</p>`:""}${c.list?`<ul>${c.list.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}${c.emerg?`<div class="emerg">${c.emerg.map(([n,l])=>`<div><b><a href="tel:${n}" style="color:inherit;text-decoration:none">${n}</a></b><span>${l}</span></div>`).join("")}</div>`:""}${c.btn?`<a class="btn${c.ghost?" ghost":""}" href="${c.btn[1]}" target="_blank" rel="noopener">${c.btn[0]}</a>`:""}${c.links?`<div class="lk">${c.links.map(([l,u])=>`<a href="${u}" target="_blank" rel="noopener">${l}</a>`).join("")}</div>`:""}${c.note?`<p class="note">${c.note}</p>`:""}</div>`).join("")}
@@ -716,8 +842,15 @@ function cards(arr){return arr.map(c=>`<div class="ic${c.req?" req":""}"><div cl
 /* ── area-dependent "Getting around" cards ── */
 const walkMin=d=>Math.max(1,Math.round(d*1.3/4.5*60));
 function nearSt(){return nearStFor(hotel)}
+const ICN_APT={en:"Incheon International Airport",kr:"인천국제공항",lat:37.4492,lng:126.4506};
+function aptFor(){if(!hotel.custom)return t().apt[hotel.id];
+  const D={en:baseEn(),lat:hotel.lat,lng:hotel.lng};
+  const L=[[t().aptIcn,ICN_APT],[t().aptGmp,GMP_APT]].map(([lab,a])=>`<b>${lab} → ${esc(hName())}:</b> `+pair(`<a href="${gRouteLink(ll(a),ll(D))}" target="_blank" rel="noopener">${t().gRoute}</a> `,`<a href="${nRouteLink(a,D)}" target="_blank" rel="noopener">${t().nRoute}</a> `));
+  const na=AREAS.map(h=>({h,d:dH(h,hotel)})).sort((x,y)=>x.d-y.d)[0];
+  if(na.d<1.2)L.push(`<i>${t().aptNear(esc(t().zoneN[na.h.id]))}</i>`,...t().apt[na.h.id]);
+  return L}
 function aroundFor(){const A=t().around.map(c=>({...c}));
-  A[0].list=[...t().apt[hotel.id]];
+  A[0].list=[...aptFor()];
   A[1].p=t().stP(esc(hName()),nearSt().map(x=>t().stName(stN(x),x.l,walkMin(x.d))).join(isKo()?", ":lang==="ja"||lang==="zh"?"、":"; "));
   return A}
 
@@ -746,7 +879,7 @@ function renderAll(){
   document.querySelectorAll("[data-t]").forEach(el=>{const v=t()[el.dataset.t];if(typeof v==="string")el.innerHTML=v});
   document.querySelectorAll("#langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
   document.querySelectorAll("#fsz button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.fs===FS));
-  renderHotel();
+  renderLoc();
   $("beforeCards").innerHTML=cards(t().before);$("aroundCards").innerHTML=cards(aroundFor().concat(t().dep));$("goodCards").innerHTML=cards(t().good);
   renderPlaces();renderTour();renderBeyond();renderFood();renderHeritage();
   if(!mapSel){const f=document.querySelector("#list article[data-i]");mapSel=f?{...PLACES[+f.dataset.i]}:hotelPlace()}
@@ -757,12 +890,12 @@ $("fsz").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
 document.documentElement.style.setProperty("--fs",FS);
 /* ── beyond Seoul ── */
 let bSel=null;
-const bFrom=b=>b.air?GMP_APT:SEOUL_STN;
+const bFrom=b=>b.air?GMP_APT:basePt();
 const bKm=b=>Math.round(hav(SEOUL_STN.lat,SEOUL_STN.lng,b.lat,b.lng));
 function bOverview(){bSel=null;setMap("bmap","https://maps.google.com/maps?ll=35.6,127.6&z=7&hl="+hl()+"&output=embed",{c:[35.9,127.8],z:7});$("bmapName").textContent=t().kor;$("bmapLinks").innerHTML="";
   document.querySelectorAll(".bc.on").forEach(c=>c.classList.remove("on"))}
 function bShow(b,scroll){bSel=b;const s=bFrom(b),d={en:b[DL()].n,lat:b.lat,lng:b.lng};
-  setMap("bmap",b.air?gRouteEmbed("Gimpo International Airport","Jeju International Airport",true,GMP_APT,JEJU_APT,$("bmap")):gRouteEmbed(s.en,ll(b),false,s,b,$("bmap")),{a:{...s,n:nm(s)},b:{lat:b.lat,lng:b.lng,n:b[DL()].n}});
+  setMap("bmap",b.air?gRouteEmbed("Gimpo International Airport","Jeju International Airport",true,GMP_APT,JEJU_APT,$("bmap")):gRouteEmbed(s.base?ll(s):s.en,ll(b),false,s,b,$("bmap")),{a:{...s,n:nm(s)},b:{lat:b.lat,lng:b.lng,n:b[DL()].n}});
   $("bmapName").textContent=`${nm(s)} → ${b[DL()].n} · ≈ ${Math.round(hav(s.lat,s.lng,b.lat,b.lng))} km`;$("bmapLinks").innerHTML=routeLinks(s,d,b.air);
   document.querySelectorAll(".bc.on").forEach(c=>c.classList.remove("on"));const c=$("b-"+b.id);if(c)c.classList.add("on");if(scroll)$("bmapbox").scrollIntoView({block:"start"})}
 function renderBeyond(){
@@ -796,11 +929,11 @@ $("intlSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(
 let hSel=null;
 const nPlace=h=>h.sid?"https://map.naver.com/p/entry/place/"+h.sid+"?lang="+nLang():"https://map.naver.com/p/search/"+enc(h.ko)+"?lang="+nLang();
 const hAir=h=>h.p==="jeju";
-const hLinks=h=>{const d={en:plName(h),lat:h.lat,lng:h.lng},o=hAir(h)?GMP_APT:SEOUL_STN;
+const hLinks=h=>{const d={en:plName(h),lat:h.lat,lng:h.lng},o=hAir(h)?GMP_APT:basePt();
   return pair(`<a href="${hAir(h)?gRouteLink("Gimpo International Airport","Jeju International Airport",true):gRouteLink(ll(o),h.to||ll(d))}" target="_blank" rel="noopener">${t().gRoute}</a>`,`<a href="${nRouteLink(o,d)}" target="_blank" rel="noopener">${t().nRoute}</a><a href="${nPlace(h)}" target="_blank" rel="noopener">${t().nPl}</a>`)};
-function hShow(h,scroll){hSel=h;const o=hAir(h)?GMP_APT:SEOUL_STN;
-  setMap("hmap",hAir(h)?gRouteEmbed("Gimpo International Airport","Jeju International Airport",true,GMP_APT,JEJU_APT,$("hmap")):gRouteEmbed(o.en,h.to||ll(h),false,o,h,$("hmap")),{a:{...o,n:nm(o)},b:{lat:h.lat,lng:h.lng,n:plName(h)}});
-  $("hmapName").textContent=`${nm(o)} → ${plName(h)} · ≈ ${Math.round(hav(SEOUL_STN.lat,SEOUL_STN.lng,h.lat,h.lng))} km`;
+function hShow(h,scroll){hSel=h;const o=hAir(h)?GMP_APT:basePt();
+  setMap("hmap",hAir(h)?gRouteEmbed("Gimpo International Airport","Jeju International Airport",true,GMP_APT,JEJU_APT,$("hmap")):gRouteEmbed(o.base?ll(o):o.en,h.to||ll(h),false,o,h,$("hmap")),{a:{...o,n:nm(o)},b:{lat:h.lat,lng:h.lng,n:plName(h)}});
+  $("hmapName").textContent=`${nm(o)} → ${plName(h)} · ≈ ${Math.round(hav(o.lat,o.lng,h.lat,h.lng))} km`;
   $("hmapLinks").innerHTML=hLinks(h);
   document.querySelectorAll(".hs li.on,.hp.on").forEach(x=>x.classList.remove("on"));const li=document.querySelector(`.hs li[data-h="${HERITAGE.indexOf(h)}"]`);if(li){li.classList.add("on");li.closest(".hp").classList.add("on")}
   if(scroll)$("hmapbox").scrollIntoView({block:"start"})}
@@ -814,7 +947,7 @@ const hReg=h=>REG.find(r=>r[1].includes(h.addr.split(" ")[0]))||REG[0];
 const regName=r=>{if(isKo())return r[4];if(lang==="es")return r[3];const x=typeof I18N!=="undefined"&&I18N[lang]&&I18N[lang].regions.find(y=>y.id===r[0]);return x?x.n:r[2]};
 const hArea=h=>{if(!isKo())return (h.ar&&h.ar[lang])||h.area;const a=h.addr.split(" "),r=hReg(h)[0];return (r==="seoul"||r==="ulsan")?a[0]+" "+a[1]:a[1].replace(/(시|군)$/,"")};
 const hCity=h=>isKo()?hArea(h).split(" ").pop():hArea(h).split(" · ")[0];
-const hKm=h=>Math.round(hav(SEOUL_STN.lat,SEOUL_STN.lng,h.lat,h.lng));
+const hKm=h=>{const k=hav(hotel.lat,hotel.lng,h.lat,h.lng);return k<10?Math.round(k*10)/10:Math.round(k)};
 let hView="year";try{if(localStorage.getItem("sgHView")==="region")hView="region"}catch(e){}
 function hLi(h,i,withProp){const p=HER_PROPS.find(x=>x.id===h.p);
   return `<li data-h="${i}" tabindex="0"><div><span class="nm"${isKo()?' lang="ko"':""}>${esc(plName(h))}</span><span class="ko"${isKo()?"":' lang="ko"'}>${esc(isKo()?h.en:h.ko)}</span>${withProp?`<div class="pr">${esc(p[DL()])} · ${p.y}</div>`:""}<div class="ar">${esc(hArea(h))}</div><div class="hw">${esc(h.how[DL()])}</div></div><div class="km">≈ ${hKm(h)} km</div><div class="lk">${hLinks(h)}</div></li>`}
@@ -866,7 +999,7 @@ function hscroll(el,label){const w=document.createElement("div");w.className="hs
   addEventListener("pointerup",()=>{if(!down)return;down=false;if(moved)setTimeout(()=>el.classList.remove("drag"),0)});
   el.addEventListener("click",e=>{if(moved){e.preventDefault();e.stopPropagation()}},true);
   setTimeout(upd,0);return upd}
-const navUpd=hscroll($("tabs"),"menu");hscroll($("catSeg"),"categories");
+const navUpd=hscroll($("tabs"),"menu");hscroll($("catSeg"),"categories");hscroll($("lxRow"),"results");
 /* keep the current section's tab visible in the menu row */
 let lastCur="";function revealTab(){const a=document.querySelector("#tabs a.on");if(!a)return;const n=$("tabs"),pad=40;
   const l=a.offsetLeft-n.offsetLeft,r=l+a.offsetWidth;if(l<n.scrollLeft+pad)n.scrollTo({left:Math.max(0,l-pad),behavior:"smooth"});else if(r>n.scrollLeft+n.clientWidth-pad)n.scrollTo({left:r-n.clientWidth+pad,behavior:"smooth"})}

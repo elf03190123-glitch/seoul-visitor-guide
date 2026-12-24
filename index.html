@@ -201,12 +201,12 @@ button.btn{cursor:pointer;border:0}
 .seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .split{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start}
 .mapbox{position:sticky;top:calc(var(--tb,52px) + 8px);display:flex;flex-direction:column;gap:8px;min-width:0}
-.mapbox iframe,.nvmap{width:100%;height:min(70vh,600px);min-height:340px;border:1px solid var(--line);border-radius:12px;background:var(--chip);display:block;box-sizing:border-box;overflow:hidden}
-.mapbox iframe[hidden],.nvmap[hidden]{display:none}
+.mapbox iframe{width:100%;height:min(70vh,600px);min-height:340px;border:1px solid var(--line);border-radius:12px;background:var(--chip);display:block;box-sizing:border-box;overflow:hidden}
+.mapbox iframe[hidden]{display:none}
 .maphead{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
 .maphead b{font-size:calc(14.5px*var(--fs));overflow:hidden;text-overflow:ellipsis}
 .maphead a{font-size:calc(13.5px*var(--fs));font-weight:600;text-decoration:none;white-space:nowrap}
-@media (max-width:860px){.split{grid-template-columns:minmax(0,1fr)}.mapbox{position:static;order:-1}.mapbox iframe,.nvmap{height:52vh;min-height:300px}}
+@media (max-width:860px){.split{grid-template-columns:minmax(0,1fr)}.mapbox{position:static;order:-1}.mapbox iframe{height:52vh;min-height:300px}}
 /* beyond seoul */
 .bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
 .bc{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;scroll-margin-top:70px}
@@ -759,29 +759,11 @@ const nRouteLink=(s,d)=>"https://map.naver.com/p/directions/"+s.lng+","+s.lat+",
 const ll=p=>p.lat+","+p.lng;
 const routeLinks=(s,d,air)=>pair(`<a href="${air?gRouteLink("Gimpo International Airport","Jeju International Airport",true):gRouteLink(ll(s),ll(d))}" target="_blank" rel="noopener">${t().gRoute}</a>`,`<a href="${nRouteLink(s,d)}" target="_blank" rel="noopener">${t().nRoute}</a>`);
 
-/* ── map provider ──
-   Korean version: NAVER map when NAVER_KEY (NAVER Cloud Platform › Maps › Application, Web service URL = this site) is set;
-   otherwise (and in EN/ES) the Google Maps embed. NAVER cannot be iframed (X-Frame-Options), so it needs the JS API. */
-const NAVER_KEY="";
-let nvFail=false,nvP=null;const NV={},mapDirty={}; /* maps on hidden tabs are drawn when their tab opens (real size, fewer loads) */
-window.navermap_authFailure=()=>{nvFail=true;["map","bmap","hmap"].forEach(id=>{const f=$(id),d=$(id+"Nv");if(d)d.hidden=true;f.hidden=false;if(f.dataset.g)f.src=f.dataset.g})};
-const useNaver=()=>isKo()&&NAVER_KEY&&!nvFail;
-function nvLoad(){return nvP||(nvP=new Promise((ok,no)=>{const sc=document.createElement("script");sc.src="https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId="+NAVER_KEY+"&language=ko";sc.onload=()=>window.naver&&naver.maps?ok(naver):no();sc.onerror=no;document.head.appendChild(sc)}))}
-/* spec: {a,b} two points (start→end, straight dashed line; real transit route via the NAVER link) | {p,z} one point | {c:[lat,lng],z} overview */
-function setMap(id,gsrc,spec){const f=$(id);f.dataset.g=gsrc;let d=$(id+"Nv");
+/* ── map provider: Google Maps embed ── */
+const mapDirty={}; /* maps on hidden tabs are drawn when their tab opens (real size, fewer loads) */
+function setMap(id,gsrc){const f=$(id);f.dataset.g=gsrc;
   if(f.closest("section").hidden){mapDirty[id]=1;return}delete mapDirty[id];
-  if(!useNaver()){if(d)d.hidden=true;f.hidden=false;if(f.getAttribute("src")!==gsrc)f.src=gsrc;return}
-  if(!d){d=document.createElement("div");d.id=id+"Nv";d.className="nvmap";f.after(d)}
-  f.hidden=true;d.hidden=false;
-  nvLoad().then(N=>{const M=N.maps;const m=NV[id]||(NV[id]=new M.Map(d,{zoomControl:true,zoomControlOptions:{position:M.Position.TOP_RIGHT}}));
-    (NV[id+"o"]||[]).forEach(o=>o.setMap(null));const o=[],L=q=>new M.LatLng(q.lat,q.lng);
-    if(spec.a&&spec.b){const A=L(spec.a),B=L(spec.b);
-      o.push(new M.Marker({position:A,map:m,title:spec.a.n||""}),new M.Marker({position:B,map:m,title:spec.b.n||""}),
-        new M.Polyline({map:m,path:[A,B],strokeColor:"#b3261e",strokeWeight:4,strokeOpacity:.8,strokeStyle:"shortdash"}));
-      m.fitBounds(new M.LatLngBounds(L({lat:Math.min(spec.a.lat,spec.b.lat),lng:Math.min(spec.a.lng,spec.b.lng)}),L({lat:Math.max(spec.a.lat,spec.b.lat),lng:Math.max(spec.a.lng,spec.b.lng)})),{top:60,right:60,bottom:60,left:60})}
-    else if(spec.p){const A=L(spec.p);o.push(new M.Marker({position:A,map:m}));m.setCenter(A);m.setZoom(spec.z||16)}
-    else{m.setCenter(new M.LatLng(spec.c[0],spec.c[1]));m.setZoom(spec.z||7)}
-    NV[id+"o"]=o}).catch(()=>{nvFail=true;d.hidden=true;f.hidden=false;f.src=gsrc})}
+  if(f.getAttribute("src")!==gsrc)f.src=gsrc}
 
 /* ── map ── */
 function showMap(p,scroll){mapSel=p;const H={en:baseEn(),lat:hotel.lat,lng:hotel.lng};
